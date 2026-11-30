@@ -1,0 +1,761 @@
+{
+  "extName": {
+    "message": "Separ – Werbeblocker"
+  },
+  "extDescription": {
+    "message": "Blockiert Werbung, Tracker, Popups und Cookie-Banner – mit Schutz vor Phishing und einem Assistenten für Seiten, die nicht funktionieren."
+  },
+  "appTitle": {
+    "message": "Separ"
+  },
+  "statusOn": {
+    "message": "Werbung wird blockiert"
+  },
+  "statusOffSite": {
+    "message": "Auf dieser Seite ausgeschaltet"
+  },
+  "statusOffAll": {
+    "message": "Werbeblocker ist komplett ausgeschaltet"
+  },
+  "countLabel": {
+    "message": "blockierte Anfragen auf dieser Seite"
+  },
+  "siteToggle": {
+    "message": "Auf dieser Seite blockieren"
+  },
+  "noSite": {
+    "message": "Auf dieser Seite kann der Werbeblocker nicht arbeiten (Browser-interne Seite)."
+  },
+  "pickButton": {
+    "message": "🎯 Element auf dieser Seite blockieren"
+  },
+  "optionsButton": {
+    "message": "⚙️ Einstellungen und Filterlisten"
+  },
+  "globalToggle": {
+    "message": "Werbeblocker eingeschaltet"
+  },
+  "optionsTitle": {
+    "message": "Separ – Einstellungen"
+  },
+  "globalToggleTitle": {
+    "message": "Werbeblocker ein/aus"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageAuto": {
+    "message": "Automatisch (Browsersprache)"
+  },
+  "tabLists": {
+    "message": "Filterlisten"
+  },
+  "tabAllow": {
+    "message": "Ausnahmen"
+  },
+  "tabCustom": {
+    "message": "Eigene Filter"
+  },
+  "tabBackup": {
+    "message": "Sichern"
+  },
+  "builtinHeading": {
+    "message": "Eingebaute Listen"
+  },
+  "listsInfo": {
+    "message": "Eingebaut: Stand $1. Die Listen aktualisieren sich einmal pro Woche selbst. Wenn eine Seite nicht richtig funktioniert, nimm den „Seite reparieren“-Assistenten im Popup."
+  },
+  "unknown": {
+    "message": "unbekannt"
+  },
+  "listStats": {
+    "message": "$1 · $2 Netzwerkregeln, $3 Ausblend-Regeln"
+  },
+  "listDesc_easylist": {
+    "message": "Werbung auf internationalen Seiten"
+  },
+  "listDesc_easylist_de": {
+    "message": "Werbung auf deutschen Seiten"
+  },
+  "listDesc_adguard_base": {
+    "message": "Große internationale Werbeliste von AdGuard"
+  },
+  "listDesc_persian": {
+    "message": "Werbung auf persischen Seiten"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Tracker und Analyse-Skripte"
+  },
+  "listDesc_cookies": {
+    "message": "Cookie-Hinweise und Zustimmungs-Popups"
+  },
+  "subsHeading": {
+    "message": "Weitere Listen per Adresse"
+  },
+  "subsHelp": {
+    "message": "Jede Filterliste im Adblock-Plus- oder uBlock-Format kann hier hinzugefügt werden, zum Beispiel aus <a href=\"https://filterlists.com\" target=\"_blank\">filterlists.com</a>. Diese Listen werden alle 3 Tage automatisch aktualisiert."
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "subsEmpty": {
+    "message": "Keine zusätzlichen Listen."
+  },
+  "subsUpdateAll": {
+    "message": "Alle jetzt aktualisieren"
+  },
+  "subStats": {
+    "message": "$1 · $2 Regeln · aktualisiert $3"
+  },
+  "subError": {
+    "message": "Fehler beim letzten Laden: $1"
+  },
+  "subInvalidUrl": {
+    "message": "Bitte eine Adresse mit http:// oder https:// eingeben."
+  },
+  "subLoading": {
+    "message": "Lade Liste …"
+  },
+  "subAdded": {
+    "message": "„$1“ hinzugefügt ($2 Regeln)."
+  },
+  "errAlreadyAdded": {
+    "message": "Diese Liste ist schon hinzugefügt."
+  },
+  "errLoadList": {
+    "message": "Liste konnte nicht geladen werden: $1"
+  },
+  "ruleStat": {
+    "message": "Eigene Regeln + zusätzliche Listen: $1 von $2 möglichen Netzwerkregeln"
+  },
+  "allowHeading": {
+    "message": "Seiten, auf denen der Werbeblocker aus ist"
+  },
+  "allowHelp": {
+    "message": "Wenn eine Seite nicht richtig funktioniert, kannst du den Werbeblocker dort ausschalten – am einfachsten über den Schalter im Popup. Gilt auch für alle Unterseiten (z. B. <code>example.com</code> → <code>shop.example.com</code>)."
+  },
+  "allowEmpty": {
+    "message": "Keine Ausnahmen – der Werbeblocker ist überall aktiv."
+  },
+  "customHeading": {
+    "message": "Eigene Filter"
+  },
+  "customHelp": {
+    "message": "Eine Regel pro Zeile. Tipp: Lass „domain=…“ weg, dann steht kein Seitenname in deinen Filtern."
+  },
+  "syntaxBlockDomain": {
+    "message": "Domain komplett blockieren"
+  },
+  "syntaxBlockUrl": {
+    "message": "bestimmte Adressen blockieren"
+  },
+  "syntaxAllow": {
+    "message": "etwas ausdrücklich erlauben"
+  },
+  "syntaxHideSite": {
+    "message": "Element auf einer Seite ausblenden"
+  },
+  "syntaxHideAll": {
+    "message": "Element auf allen Seiten ausblenden"
+  },
+  "syntaxComment": {
+    "message": "wird ignoriert"
+  },
+  "syntaxCommentExample": {
+    "message": "! Kommentar"
+  },
+  "save": {
+    "message": "Speichern"
+  },
+  "customSaved": {
+    "message": "Gespeichert: $1 Regeln aktiv."
+  },
+  "customSavedSkipped": {
+    "message": "Gespeichert: $1 Regeln aktiv, $2 Zeilen nicht verwendbar."
+  },
+  "backupHeading": {
+    "message": "Einstellungen sichern"
+  },
+  "backupHelp": {
+    "message": "Speichert Ausnahmen, eigene Filter, zusätzliche Listen und ausgeschaltete Listen in eine Datei – zum Beispiel um sie auf einen anderen Rechner zu übertragen."
+  },
+  "export": {
+    "message": "Exportieren"
+  },
+  "import": {
+    "message": "Importieren …"
+  },
+  "importDone": {
+    "message": "Einstellungen importiert."
+  },
+  "importFailed": {
+    "message": "Import fehlgeschlagen: $1"
+  },
+  "importNotBackup": {
+    "message": "keine Sicherung dieses Werbeblockers"
+  },
+  "contextMenu": {
+    "message": "Element auf dieser Seite blockieren …"
+  },
+  "pickerTitle": {
+    "message": "Element blockieren"
+  },
+  "pickerHint": {
+    "message": "Fahre mit der Maus über die Werbung und klicke sie an. Esc bricht ab."
+  },
+  "pickerPlaceholder": {
+    "message": "Noch nichts ausgewählt"
+  },
+  "pickerBigger": {
+    "message": "Größer"
+  },
+  "pickerBiggerTitle": {
+    "message": "Das umgebende Element wählen"
+  },
+  "pickerCancel": {
+    "message": "Abbrechen"
+  },
+  "pickerBlock": {
+    "message": "Blockieren"
+  },
+  "pickerCountOne": {
+    "message": "1 Element"
+  },
+  "pickerCountMany": {
+    "message": "$1 Elemente"
+  },
+  "pickerInvalid": {
+    "message": "Ungültiger Selektor"
+  },
+  "reqButton": {
+    "message": "📋 Adressen dieser Seite"
+  },
+  "reqTitle": {
+    "message": "Adressen dieser Seite"
+  },
+  "reqHelp": {
+    "message": "Alles, was die Seite geladen hat. Gelb markiert sind Adressen, die nach Werbung aussehen. Tipp bei Video-Werbung: Seite neu laden, Video starten und während die Werbung läuft hier auf „Blockieren“ klicken. Wenn danach etwas nicht mehr funktioniert, einfach „Rückgängig“ wählen."
+  },
+  "reqReload": {
+    "message": "Seite neu laden"
+  },
+  "reqSearch": {
+    "message": "Adresse suchen …"
+  },
+  "reqViewDomains": {
+    "message": "Nach Domain"
+  },
+  "reqViewUrls": {
+    "message": "Einzelne Adressen"
+  },
+  "reqOnlyThird": {
+    "message": "Nur fremde Adressen"
+  },
+  "reqOnlySuspicious": {
+    "message": "Nur verdächtige"
+  },
+  "reqSummary": {
+    "message": "$1 Adressen geladen, $2 davon blockiert · $3 angezeigt"
+  },
+  "reqColDomain": {
+    "message": "Domain"
+  },
+  "reqColRequests": {
+    "message": "Anfragen"
+  },
+  "reqColTypes": {
+    "message": "Art"
+  },
+  "reqColStatus": {
+    "message": "Status"
+  },
+  "reqColAddress": {
+    "message": "Adresse"
+  },
+  "reqBlock": {
+    "message": "Blockieren"
+  },
+  "reqAllow": {
+    "message": "Erlauben"
+  },
+  "reqUndo": {
+    "message": "Rückgängig"
+  },
+  "reqBlocked": {
+    "message": "blockiert"
+  },
+  "reqPartlyBlocked": {
+    "message": "$1 blockiert"
+  },
+  "reqOwnSite": {
+    "message": "diese Seite"
+  },
+  "reqSuspicious": {
+    "message": "verdächtig"
+  },
+  "reqOwnRule": {
+    "message": "eigene Regel"
+  },
+  "reqRuleAdded": {
+    "message": "Regel hinzugefügt: $1 – lade die Seite neu, damit sie wirkt."
+  },
+  "reqRuleRemoved": {
+    "message": "Regel entfernt: $1 – lade die Seite neu."
+  },
+  "reqEmpty": {
+    "message": "Noch keine Adressen aufgezeichnet. Lade die Seite neu, damit alles mitgeschrieben wird."
+  },
+  "reqNoMatch": {
+    "message": "Keine Adresse passt zu den Filtern."
+  },
+  "reqNoTab": {
+    "message": "Bitte über das Popup des Werbeblockers öffnen."
+  },
+  "status_loaded": {
+    "message": "geladen"
+  },
+  "status_blocked": {
+    "message": "blockiert"
+  },
+  "status_failed": {
+    "message": "Fehler"
+  },
+  "status_pending": {
+    "message": "lädt …"
+  },
+  "type_main_frame": {
+    "message": "Seite"
+  },
+  "type_sub_frame": {
+    "message": "Frame"
+  },
+  "type_script": {
+    "message": "Skript"
+  },
+  "type_image": {
+    "message": "Bild"
+  },
+  "type_stylesheet": {
+    "message": "CSS"
+  },
+  "type_xmlhttprequest": {
+    "message": "Daten"
+  },
+  "type_media": {
+    "message": "Video/Audio"
+  },
+  "type_font": {
+    "message": "Schrift"
+  },
+  "type_ping": {
+    "message": "Ping"
+  },
+  "type_websocket": {
+    "message": "WebSocket"
+  },
+  "type_object": {
+    "message": "Objekt"
+  },
+  "type_csp_report": {
+    "message": "Bericht"
+  },
+  "type_other": {
+    "message": "Sonstiges"
+  },
+  "fixButton": {
+    "message": "🔧 Seite funktioniert nicht richtig?"
+  },
+  "fixTitle": {
+    "message": "Seite reparieren"
+  },
+  "fixIntro": {
+    "message": "Der Assistent findet heraus, welcher Teil des Werbeblockers diese Seite stört. Er schaltet nacheinander einzelne Teile nur für diese Seite aus, lädt sie neu und fragt dich, ob sie jetzt funktioniert. Am Ende wird nur die kleinste nötige Ausnahme gespeichert – Werbung bleibt sonst blockiert."
+  },
+  "fixStart": {
+    "message": "Test starten"
+  },
+  "fixCancel": {
+    "message": "Abbrechen"
+  },
+  "fixClose": {
+    "message": "Schließen"
+  },
+  "fixYes": {
+    "message": "Ja, funktioniert"
+  },
+  "fixNo": {
+    "message": "Nein, immer noch kaputt"
+  },
+  "fixStep": {
+    "message": "Test $1"
+  },
+  "fixQuestion": {
+    "message": "Funktioniert die Seite jetzt richtig?"
+  },
+  "fixTestingAll": {
+    "message": "Werbeblocker für diese Seite ausgeschaltet, Seite wird neu geladen …"
+  },
+  "fixStepAll": {
+    "message": "Der Werbeblocker ist auf dieser Seite gerade komplett aus. Probiere aus, was vorher nicht ging."
+  },
+  "fixTestingCosmetic": {
+    "message": "Nur das Ausblenden von Elementen ist aus, Seite wird neu geladen …"
+  },
+  "fixStepCosmetic": {
+    "message": "Werbung wird weiter blockiert, nur das Ausblenden von Elementen ist aus."
+  },
+  "fixTestingHosts": {
+    "message": "$1 blockierte Adressen werden testweise erlaubt, Seite wird neu geladen …"
+  },
+  "fixStepHosts": {
+    "message": "$1 von $2 blockierten Adressen sind testweise erlaubt:"
+  },
+  "fixTestingFinal": {
+    "message": "Letzter Test: Ausblenden wieder an, Seite wird neu geladen …"
+  },
+  "fixStepFinal": {
+    "message": "Nur diese Adresse(n) sind erlaubt, alles andere blockiert der Werbeblocker wieder:"
+  },
+  "fixDone": {
+    "message": "Ergebnis"
+  },
+  "fixResultNotUs": {
+    "message": "Auch ohne Werbeblocker funktioniert die Seite nicht – das Problem liegt also an der Seite selbst. Es wurde nichts geändert."
+  },
+  "fixResultCosmetic": {
+    "message": "Das Ausblenden von Elementen stört diese Seite. Wenn du speicherst, wird auf dieser Seite nichts mehr ausgeblendet – Werbe-Adressen bleiben aber blockiert. Der Seitenname wird nicht gespeichert, nur ein nicht lesbarer Fingerabdruck."
+  },
+  "fixResultHosts": {
+    "message": "Die Seite braucht diese Adresse(n). Wenn du speicherst, werden sie erlaubt – ohne den Namen dieser Seite zu speichern. Werbe-Videos, die darüber kommen, spult Separ automatisch vor:"
+  },
+  "fixResultHostsCosmetic": {
+    "message": "Die Seite braucht diese Adresse(n) und verträgt kein Ausblenden. Wenn du speicherst, werden sie erlaubt und das Ausblenden auf dieser Seite ausgeschaltet. Der Seitenname wird dabei nicht gespeichert:"
+  },
+  "fixResultAll": {
+    "message": "Es ließ sich nicht auf einzelne Regeln eingrenzen. Wenn du speicherst, wird der Werbeblocker auf dieser Seite ganz ausgeschaltet. Diese Seite erscheint dann in der Liste „Ausnahmen“ (dafür braucht Chrome den Namen)."
+  },
+  "fixSave": {
+    "message": "Ausnahme speichern"
+  },
+  "fixDiscard": {
+    "message": "Verwerfen"
+  },
+  "fixSaved": {
+    "message": "Gespeichert. Die Seite wurde neu geladen und sollte jetzt funktionieren. Du findest die Ausnahme in den Einstellungen."
+  },
+  "fixNoSite": {
+    "message": "Auf dieser Seite kann der Assistent nicht arbeiten."
+  },
+  "popupClosed": {
+    "message": "Popup-Werbung von $1 geschlossen und blockiert"
+  },
+  "popupUndo": {
+    "message": "Rückgängig"
+  },
+  "tabPopups": {
+    "message": "Popup-Killer"
+  },
+  "popupHeading": {
+    "message": "Popup-Killer"
+  },
+  "popupHelp": {
+    "message": "Popup-Werbung öffnet neue Tabs mit erfundenen Namen wie „lomavirepusa.example“, die ständig wechseln – Filterlisten kommen da nicht hinterher. Der Popup-Killer erkennt solche Namen, schließt den Tab sofort und blockiert die Domain ab dann überall. Gespeichert wird nur die Werbe-Domain, nie die Seite, auf der du warst."
+  },
+  "popupToggle": {
+    "message": "Popup-Killer eingeschaltet"
+  },
+  "popupBlockedHeading": {
+    "message": "Automatisch blockierte Domains"
+  },
+  "popupBlockedEmpty": {
+    "message": "Noch keine – sobald ein Werbe-Popup geschlossen wird, erscheint es hier."
+  },
+  "popupAllowHeading": {
+    "message": "Erlaubte Domains (nie schließen)"
+  },
+  "popupAllowEmpty": {
+    "message": "Keine."
+  },
+  "popupLogHeading": {
+    "message": "Zuletzt geschlossene Popups"
+  },
+  "popupLogEmpty": {
+    "message": "Noch keine Popups geschlossen."
+  },
+  "popupLogEntry": {
+    "message": "geschlossen $1"
+  },
+  "popupAllowBtn": {
+    "message": "Erlauben"
+  },
+  "cosmeticOffHeading": {
+    "message": "Seiten, auf denen nichts ausgeblendet wird"
+  },
+  "cosmeticOffHelp": {
+    "message": "Werbe-Adressen werden dort weiter blockiert, nur das Ausblenden von Elementen ist aus. Wird vom „Seite reparieren“-Assistenten angelegt."
+  },
+  "cosmeticOffEmpty": {
+    "message": "Keine."
+  },
+  "listsUpdateNow": {
+    "message": "Listen jetzt aktualisieren"
+  },
+  "listsUpdating": {
+    "message": "Lade die neuesten Listen … (kann eine Minute dauern)"
+  },
+  "listsUpdated": {
+    "message": "$1 Listen aktualisiert."
+  },
+  "listsUpdateErrors": {
+    "message": "Teilweise fehlgeschlagen: $1"
+  },
+  "listUpdateInfo": {
+    "message": "Aktualisiert $1 · $2 neue, $3 entfernte Regeln"
+  },
+  "listDesc_malware": {
+    "message": "Seiten, die Schadsoftware verbreiten"
+  },
+  "listDesc_phishing": {
+    "message": "Gefälschte Seiten, die Passwörter oder Bankdaten stehlen"
+  },
+  "listDesc_annoyances": {
+    "message": "Newsletter-Popups, „App öffnen“-Banner, Chat-Blasen, Benachrichtigungs-Abfragen"
+  },
+  "statusPaused": {
+    "message": "Pausiert"
+  },
+  "pause5": {
+    "message": "⏸ 5 Min. pausieren"
+  },
+  "pauseSession": {
+    "message": "⏸ bis Neustart"
+  },
+  "resume": {
+    "message": "▶ Fortsetzen"
+  },
+  "pausedUntil": {
+    "message": "Pausiert bis $1"
+  },
+  "pausedSession": {
+    "message": "Pausiert bis zum Neustart des Browsers"
+  },
+  "blockedToday": {
+    "message": "Heute blockiert: $1"
+  },
+  "tabExtras": {
+    "message": "Extras"
+  },
+  "tabStats": {
+    "message": "Statistik"
+  },
+  "extrasHeading": {
+    "message": "Extras"
+  },
+  "optCookieReject": {
+    "message": "🍪 Cookie-Banner automatisch ablehnen"
+  },
+  "optCookieRejectDesc": {
+    "message": "Klickt bei Cookie-Abfragen auf „Ablehnen“ bzw. „Nur notwendige“, statt das Banner nur zu verstecken."
+  },
+  "optVideoAdSkip": {
+    "message": "⏩ Video-Werbung überspringen"
+  },
+  "optVideoAdSkipDesc": {
+    "message": "Werbung in gängigen Videoplayern wird stumm und im Schnelldurchlauf abgespielt, „Überspringen“ wird automatisch geklickt."
+  },
+  "optAntiAdblock": {
+    "message": "🛡️ Adblock-Sperren entfernen"
+  },
+  "optAntiAdblockDesc": {
+    "message": "Entfernt Hinweise wie „Bitte deaktiviere deinen Werbeblocker“ und macht die Seite wieder bedienbar."
+  },
+  "optStripParams": {
+    "message": "🔗 Tracking-Anhänge aus Links entfernen"
+  },
+  "optStripParamsDesc": {
+    "message": "Löscht utm_…, fbclid, gclid und ähnliche Anhänge aus Adressen, damit Seiten nicht sehen, woher du kommst."
+  },
+  "optSync": {
+    "message": "☁️ Mit Chrome-Konto synchronisieren"
+  },
+  "optSyncDesc": {
+    "message": "Ausnahmen, eigene Filter und Einstellungen werden über dein Chrome-Konto auf deine anderen Geräte übertragen."
+  },
+  "shortcutsHeading": {
+    "message": "Tastenkürzel"
+  },
+  "shortcutsHelp": {
+    "message": "Die Tastenkürzel kannst du in Chrome ändern."
+  },
+  "shortcutsChange": {
+    "message": "Tastenkürzel ändern"
+  },
+  "shortcutNone": {
+    "message": "nicht festgelegt"
+  },
+  "cmdPick": {
+    "message": "Element auf dieser Seite blockieren"
+  },
+  "cmdPause": {
+    "message": "Werbeblocker pausieren / fortsetzen"
+  },
+  "statsHeading": {
+    "message": "Was der Werbeblocker gebracht hat"
+  },
+  "statsToday": {
+    "message": "heute blockiert"
+  },
+  "statsTotal": {
+    "message": "insgesamt blockiert"
+  },
+  "statsPopups": {
+    "message": "Popups geschlossen"
+  },
+  "statsData": {
+    "message": "Daten gespart"
+  },
+  "statsTime": {
+    "message": "Ladezeit gespart"
+  },
+  "statsNote": {
+    "message": "Gezählt seit $1, nur auf diesem Computer. Gespeichert wird nur die Anzahl pro Tag – keine Seitennamen. Private Fenster (Inkognito) werden nie gezählt. Daten und Zeit sind geschätzt (ca. 25 KB und 40 ms pro blockierter Anfrage)."
+  },
+  "statsDays": {
+    "message": "Letzte 14 Tage"
+  },
+  "statsReset": {
+    "message": "Statistik zurücksetzen"
+  },
+  "dangerTitle": {
+    "message": "Gefährliche Seite blockiert"
+  },
+  "dangerText": {
+    "message": "Diese Seite steht auf einer Liste von Seiten, die Schadsoftware verbreiten oder Passwörter und Bankdaten stehlen. Der Werbeblocker hat sie deshalb nicht geöffnet."
+  },
+  "dangerBack": {
+    "message": "Zurück in Sicherheit"
+  },
+  "dangerProceed": {
+    "message": "Trotzdem öffnen"
+  },
+  "dangerSmall": {
+    "message": "„Trotzdem öffnen“ gilt nur, bis du den Browser neu startest. Gib auf solchen Seiten niemals Passwörter oder Bankdaten ein."
+  },
+  "donate": {
+    "message": "❤️ Separ unterstützen"
+  },
+  "clearAll": {
+    "message": "Alle löschen"
+  },
+  "hiddenInfo": {
+    "message": "Mit „Element blockieren“ ausgeblendet: $1 Elemente auf $2 Seiten. Die Seitennamen werden nicht gespeichert, nur ein nicht lesbarer Fingerabdruck (Hash)."
+  },
+  "cosmeticOffInfo": {
+    "message": "$1 Seiten. Die Seitennamen werden nicht gespeichert, nur ein nicht lesbarer Fingerabdruck (Hash)."
+  },
+  "listDesc_adult": {
+    "message": "Pornografie und andere Seiten für Erwachsene – standardmäßig aus"
+  },
+  "adultTitle": {
+    "message": "Seite für Erwachsene blockiert"
+  },
+  "adultText": {
+    "message": "Diese Seite steht auf der Liste „Erwachsenen-Inhalte (18+)“, die in Separ eingeschaltet ist."
+  },
+  "adultBack": {
+    "message": "Zurück"
+  },
+  "adultSmall": {
+    "message": "Die Liste kannst du unter Einstellungen → Filterlisten ein- und ausschalten. „Trotzdem öffnen“ gilt bis zum Neustart des Browsers."
+  },
+  "listDesc_ublock": {
+    "message": "Popups und Werbung auf Streaming-, Download- und Erwachsenen-Seiten"
+  },
+  "popupClosedHidden": {
+    "message": "Popup-Werbung geschlossen und blockiert"
+  },
+  "hiddenListHeading": {
+    "message": "🔒 Versteckte Liste"
+  },
+  "hiddenListHelp": {
+    "message": "Verschiebt alle Domain-Regeln aus dem Feld oben – blockieren (||werbung.example.com^) und erlauben (@@||seite.example^) – in eine versteckte Liste. Sie wirken weiter, sind aber nirgends mehr zu sehen: gespeichert wird nur ein nicht lesbarer Fingerabdruck. Andere Regeln (z. B. ##.werbebox) bleiben im Feld."
+  },
+  "hideButton": {
+    "message": "In versteckte Liste verschieben"
+  },
+  "hiddenListInfo": {
+    "message": "Versteckte Liste: $1 Adressen"
+  },
+  "hiddenListClear": {
+    "message": "Versteckte Liste leeren"
+  },
+  "hideConfirm": {
+    "message": "Die Domain-Regeln werden aus dem Feld entfernt und versteckt. Du kannst sie danach nicht mehr ansehen oder einzeln bearbeiten – nur die ganze versteckte Liste leeren. Fortfahren?"
+  },
+  "hideDone": {
+    "message": "$1 Adressen in die versteckte Liste verschoben."
+  },
+  "hideNothing": {
+    "message": "Im Feld steht keine Domain-Regel, die versteckt werden kann. Möglich sind ||werbung.example.com^ und @@||seite.example^ (ohne „domain=…“)."
+  },
+  "hiddenListClearConfirm": {
+    "message": "Die ganze versteckte Liste löschen? Das kann nicht rückgängig gemacht werden."
+  },
+  "fixTestingDecoy": {
+    "message": "$1 blockierte Adressen bekommen testweise eine leere Attrappe, Seite wird neu geladen …"
+  },
+  "fixStepDecoy": {
+    "message": "Die $1 blockierten Adressen bekommen jetzt eine leere Attrappe: Die Seite glaubt, die Werbung sei geladen, aber es erscheint keine. Läuft das Video bzw. die Seite jetzt?"
+  },
+  "fixStepDecoyPart": {
+    "message": "$1 von $2 Adressen bekommen eine leere Attrappe:"
+  },
+  "fixStepFinalDecoy": {
+    "message": "Nur diese Adresse(n) bekommen eine Attrappe, das Ausblenden ist wieder an:"
+  },
+  "fixResultDecoy": {
+    "message": "Gefunden: Die Seite braucht nur eine Attrappe für diese Adresse(n). Wenn du speicherst, bekommt sie künftig eine leere Datei – die Seite funktioniert, Werbung und Popups bleiben weg:"
+  },
+  "fixResultDecoyCosmetic": {
+    "message": "Gefunden: Diese Adresse(n) bekommen eine leere Attrappe, und das Ausblenden wird auf dieser Seite ausgeschaltet. Werbung und Popups bleiben weg:"
+  },
+  "reqDecoy": {
+    "message": "Attrappe"
+  },
+  "reqDecoyTitle": {
+    "message": "Statt zu blockieren eine leere Datei liefern: die Seite funktioniert, Werbung bleibt weg"
+  },
+  "reqAllowTitle": {
+    "message": "Die echte Adresse erlauben (dann kann Werbung erscheinen)"
+  },
+  "reqDecoyAdded": {
+    "message": "$1 bekommt jetzt eine leere Attrappe – lade die Seite neu."
+  },
+  "reqDecoyRemoved": {
+    "message": "Attrappe für $1 entfernt – lade die Seite neu."
+  },
+  "reqDecoyBadge": {
+    "message": "Attrappe"
+  },
+  "decoyHeading": {
+    "message": "Attrappen"
+  },
+  "decoyHelp": {
+    "message": "Diese Werbe-Adressen werden nicht blockiert, sondern mit einer leeren Datei beantwortet. So funktionieren Seiten, die einen Werbeblocker erkennen, trotzdem – ohne Werbung und Popups. Wird vom „Seite reparieren“-Assistenten oder in der Adressliste angelegt."
+  },
+  "decoyEmpty": {
+    "message": "Keine."
+  },
+  "listDesc_ublock_quick": {
+    "message": "Aktuelle Korrekturen gegen Adblock-Erkennung auf bestimmten Seiten"
+  },
+  "scriptletUpdateInfo": {
+    "message": "Skript-Regeln (gegen Adblock-Erkennung, Popups, Video-Werbung) aktualisiert $1 · Seiten mit neueren Regeln: $2"
+  },
+  "scriptletUpdateNone": {
+    "message": "Skript-Regeln (gegen Adblock-Erkennung, Popups, Video-Werbung): eingebauter Stand, werden mit den Listen wöchentlich aktualisiert"
+  }
+}

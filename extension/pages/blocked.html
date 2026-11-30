@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="dangerTitle"></title>
+  <link rel="icon" href="../icons/icon16.png">
+  <style>
+    :root { --bg: #fff5f5; --fg: #1f2328; --muted: #6e7781; --card: #ffffff; --accent: #c0182f; --line: #f1c6cb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1d1214; --fg: #f0e6e7; --muted: #b5a3a6; --card: #2a1b1e; --line: #4d2a30; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+           background: var(--bg); color: var(--fg); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .card { max-width: 560px; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; }
+    img { width: 56px; height: 56px; }
+    h1 { font-size: 22px; margin: 14px 0 8px; }
+    p { margin: 0 0 12px; }
+    .url { font-family: Consolas, monospace; font-size: 13px; background: var(--bg); padding: 8px 10px; border-radius: 8px;
+           word-break: break-all; color: var(--muted); margin-bottom: 18px; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    button { padding: 10px 18px; border-radius: 9px; border: 1px solid var(--line); background: transparent; color: var(--fg);
+             cursor: pointer; font-size: 15px; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .small { color: var(--muted); font-size: 13px; margin-top: 16px; }
+    body.adult { --bg: #f4f7f9; --accent: #0f766e; --line: #d8dee4; }
+    @media (prefers-color-scheme: dark) { body.adult { --bg: #14181c; --line: #2a3038; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="../icons/icon128.png" alt="">
+    <h1 id="title" data-i18n="dangerTitle"></h1>
+    <p id="text" data-i18n="dangerText"></p>
+    <div class="url" id="url"></div>
+    <div class="buttons">
+      <button class="primary" id="back" data-i18n="dangerBack"></button>
+      <button id="proceed" data-i18n="dangerProceed"></button>
+    </div>
+    <p class="small" id="small" data-i18n="dangerSmall"></p>
+  </div>
+  <script src="../lib/i18n.js"></script>
+  <script src="blocked.js"></script>
+</body>
+</html>

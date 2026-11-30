@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separ – Ad Blocker</title>
+  <meta name="description" content="Separ blocks ads, trackers, pop-ups and cookie banners – with a pop-up killer, a fix-this-site assistant and phishing protection.">
+  <link rel="icon" href="images/icon512.png">
+  <style>
+    :root { --bg: #ffffff; --fg: #1f2328; --muted: #57606a; --line: #d8dee4; --card: #f6f8fa;
+            --accent: #0f766e; --accent-2: #2dd4bf; --hero1: #0f766e; --hero2: #0b3d4a; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111418; --fg: #e6e6e6; --muted: #9aa4ae; --line: #2a3038; --card: #1a1f25; --accent: #2dd4bf; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+    nav { display: flex; justify-content: flex-end; gap: 6px; padding: 14px 16px; position: absolute; top: 0; right: 0; }
+    nav button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 8px;
+                 padding: 4px 10px; cursor: pointer; font-size: 14px; }
+    nav button.active { background: #fff; color: var(--hero1); }
+    .hero { position: relative; background: linear-gradient(135deg, var(--hero1), var(--hero2)); color: #fff; padding: 72px 0 64px; }
+    .hero .wrap { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+    .hero img { width: 150px; height: 150px; }
+    .hero h1 { font-size: 46px; margin: 0 0 8px; line-height: 1.1; }
+    .hero p { font-size: 20px; margin: 0 0 22px; max-width: 620px; opacity: .95; }
+    .hero .sub { font-size: 15px; opacity: .8; margin-bottom: 24px; }
+    .buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 16px; }
+    .btn.primary { background: #fff; color: var(--hero1); }
+    .btn.ghost { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+    h2 { font-size: 30px; margin: 64px 0 20px; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .feature { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .feature .icon { font-size: 26px; }
+    .feature h3 { margin: 6px 0 4px; font-size: 18px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .shots img { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+    .install { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+    .install ol { margin: 8px 0 0; padding-left: 22px; }
+    code { background: var(--card); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; font-size: 15px; }
+    footer { margin-top: 72px; padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+    body [lang]:not(.on) { display: none; }
+    .rtl { direction: rtl; text-align: right; }
+    @media (max-width: 600px) { .hero h1 { font-size: 36px; } .hero img { width: 100px; height: 100px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <button data-set="en" class="active">EN</button>
+      <button data-set="de">DE</button>
+      <button data-set="fa">فا</button>
+    </nav>
+    <div class="wrap">
+      <img src="images/icon512.png" alt="Separ">
+      <div>
+        <h1>Separ</h1>
+        <p lang="en" class="on">The ad blocker that also helps when a site breaks.</p>
+        <p lang="de">Der Werbeblocker, der auch hilft, wenn eine Seite nicht mehr funktioniert.</p>
+        <p lang="fa" class="rtl">مسدودکننده تبلیغاتی که وقتی سایتی خراب شود هم کمکت می‌کند.</p>
+        <div class="sub on" lang="en">Separ (سپر) is Persian for “shield”. Free, open source, no data collection.</div>
+        <div class="sub" lang="de">Separ (سپر) ist Persisch und heißt „Schild“. Kostenlos, Open Source, sammelt keine Daten.</div>
+        <div class="sub rtl" lang="fa">رایگان، متن‌باز، بدون جمع‌آوری داده.</div>
+        <div class="buttons">
+          <a class="btn primary" href="#install"><span lang="en" class="on">Install</span><span lang="de">Installieren</span><span lang="fa">نصب</span></a>
+          <a class="btn ghost" href="https://github.com/mehrdadbabaei/separ">GitHub</a>
+          <a class="btn ghost" href="https://paypal.me/mehrdadbabaei">❤️ <span lang="en" class="on">Support</span><span lang="de">Unterstützen</span><span lang="fa">حمایت</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2><span lang="en" class="on">What makes Separ different</span><span lang="de">Was Separ besonders macht</span><span lang="fa">چه چیزی سپر را متفاوت می‌کند</span></h2>
+    <div class="grid" id="features"></div>
+
+    <h2><span lang="en" class="on">Screenshots</span><span lang="de">Bilder</span><span lang="fa">تصاویر</span></h2>
+    <div class="shots">
+      <img src="images/screenshot-1-popup.png" alt="Popup">
+      <img src="images/screenshot-2-fix.png" alt="Fix this site">
+      <img src="images/screenshot-3-addresses.png" alt="Addresses of this page">
+      <img src="images/screenshot-4-popup-killer.png" alt="Pop-up killer">
+      <img src="images/screenshot-5-protection.png" alt="Phishing protection">
+    </div>
+
+    <h2 id="install"><span lang="en" class="on">Install</span><span lang="de">Installieren</span><span lang="fa">نصب</span></h2>
+    <div class="install">
+      <div lang="en" class="on">
+        <b>Chrome Web Store:</b> coming soon.<br><b>Manually:</b>
+        <ol><li>Download the <a href="https://github.com/mehrdadbabaei/separ/archive/refs/heads/main.zip">ZIP from GitHub</a> and unpack it.</li>
+          <li>Open <code>chrome://extensions</code> and turn on <i>Developer mode</i>.</li>
+          <li>Click <i>Load unpacked</i> and choose the folder <code>extension</code>.</li></ol>
+      </div>
+      <div lang="de">
+        <b>Chrome Web Store:</b> bald verfügbar.<br><b>Manuell:</b>
+        <ol><li>Das <a href="https://github.com/mehrdadbabaei/separ/archive/refs/heads/main.zip">ZIP von GitHub</a> herunterladen und entpacken.</li>
+          <li><code>chrome://extensions</code> öffnen und den <i>Entwicklermodus</i> einschalten.</li>
+          <li><i>Entpackte Erweiterung laden</i> klicken und den Ordner <code>extension</code> wählen.</li></ol>
+      </div>
+      <div lang="fa" class="rtl">
+        <b>فروشگاه Chrome:</b> به‌زودی.<br><b>نصب دستی:</b>
+        <ol><li><a href="https://github.com/mehrdadbabaei/separ/archive/refs/heads/main.zip">فایل ZIP</a> را از گیت‌هاب دانلود و از حالت فشرده خارج کن.</li>
+          <li><code>chrome://extensions</code> را باز کن و <i>حالت توسعه‌دهنده</i> را روشن کن.</li>
+          <li>روی <i>Load unpacked</i> بزن و پوشه <code>extension</code> را انتخاب کن.</li></ol>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="privacy.html"><span lang="en" class="on">Privacy policy</span><span lang="de">Datenschutz</span><span lang="fa">حریم خصوصی</span></a> ·
+    <a href="https://github.com/mehrdadbabaei/separ">GitHub</a> ·
+    <a href="https://github.com/mehrdadbabaei/separ/blob/main/CREDITS.md"><span lang="en" class="on">Filter lists &amp; credits</span><span lang="de">Filterlisten &amp; Quellen</span><span lang="fa">منابع</span></a> ·
+    <a href="https://paypal.me/mehrdadbabaei">❤️ PayPal</a>
+    <br>GPL-3.0
+  </footer>
+
+  <script>
+    const FEATURES = [
+      ['🧠', { en: ['Pop-up killer', 'Recognizes pop-up ads on made-up domains like “lomavirepusa.example”, closes them instantly and blocks them for good.'],
+               de: ['Popup-Killer', 'Erkennt Popup-Werbung mit erfundenen Namen wie „lomavirepusa.example“, schließt sie sofort und blockiert sie dauerhaft.'],
+               fa: ['پاپ‌آپ‌کش', 'تبلیغات پاپ‌آپ با نام‌های ساختگی را تشخیص می‌دهد، فوراً می‌بندد و برای همیشه مسدود می‌کند.'] }],
+      ['🔧', { en: ['Fix this site', 'If a site breaks, Separ finds the one rule responsible and only allows exactly that. Ads stay blocked.'],
+               de: ['Seite reparieren', 'Funktioniert eine Seite nicht, findet Separ die eine schuldige Regel und erlaubt nur genau das. Werbung bleibt blockiert.'],
+               fa: ['تعمیر این سایت', 'اگر سایتی خراب شود، سپر قانون مقصر را پیدا می‌کند و فقط همان را مجاز می‌کند.'] }],
+      ['📋', { en: ['Addresses of this page', 'See everything a page loads. Suspicious addresses are marked – block or allow them with one click.'],
+               de: ['Adressen dieser Seite', 'Sieh alles, was eine Seite lädt. Verdächtiges ist markiert – blockieren oder erlauben mit einem Klick.'],
+               fa: ['آدرس‌های این صفحه', 'هر چیزی که صفحه بارگیری می‌کند را ببین و با یک کلیک مسدود یا مجاز کن.'] }],
+      ['🛡️', { en: ['Phishing & malware protection', 'Dangerous sites are stopped with a clear warning page.'],
+               de: ['Schutz vor Phishing & Malware', 'Gefährliche Seiten werden mit einer klaren Warnseite gestoppt.'],
+               fa: ['محافظت در برابر فیشینگ و بدافزار', 'سایت‌های خطرناک با یک صفحه هشدار متوقف می‌شوند.'] }],
+      ['🎬', { en: ['YouTube, X & video ads', 'Ads on YouTube and X are removed, video ads in common players are skipped.'],
+               de: ['YouTube, X & Video-Werbung', 'Werbung auf YouTube und X wird entfernt, Video-Werbung in gängigen Playern übersprungen.'],
+               fa: ['یوتیوب، X و تبلیغات ویدیویی', 'تبلیغات یوتیوب و X حذف و تبلیغات ویدیویی رد می‌شوند.'] }],
+      ['🍪', { en: ['Cookie banners rejected', 'Separ clicks “reject” for you, instead of just hiding the banner.'],
+               de: ['Cookie-Banner abgelehnt', 'Separ klickt für dich auf „Ablehnen“, statt das Banner nur zu verstecken.'],
+               fa: ['رد بنرهای کوکی', 'سپر به‌جای تو روی «رد کردن» کلیک می‌کند.'] }],
+      ['🔄', { en: ['Always up to date', 'EasyList, AdGuard, PersianBlocker, EasyPrivacy and more – updated automatically every week.'],
+               de: ['Immer aktuell', 'EasyList, AdGuard, PersianBlocker, EasyPrivacy und mehr – jede Woche automatisch aktualisiert.'],
+               fa: ['همیشه به‌روز', 'EasyList، AdGuard، PersianBlocker و بیشتر – هر هفته خودکار به‌روز می‌شوند.'] }],
+      ['🌍', { en: ['Three languages', 'English, German and Persian – right-to-left included.'],
+               de: ['Drei Sprachen', 'Deutsch, Englisch und Persisch – auch von rechts nach links.'],
+               fa: ['سه زبان', 'فارسی، انگلیسی و آلمانی – با پشتیبانی راست‌به‌چپ.'] }]
+    ];
+    const grid = document.getElementById('features');
+    for (const [icon, t] of FEATURES) {
+      for (const lang of ['en', 'de', 'fa']) {
+        const d = document.createElement('div');
+        d.className = 'feature' + (lang === 'fa' ? ' rtl' : '') + (lang === 'en' ? ' on' : '');
+        d.lang = lang;
+        d.innerHTML = `<div class="icon">${icon}</div><h3></h3><p></p>`;
+        d.querySelector('h3').textContent = t[lang][0];
+        d.querySelector('p').textContent = t[lang][1];
+        grid.append(d);
+      }
+    }
+    function setLang(lang) {
+      document.querySelectorAll('[lang]').forEach(e => { if (e !== document.documentElement) e.classList.toggle('on', e.lang === lang); });
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.set === lang));
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('separ-lang', lang); } catch {}
+    }
+    document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
+    let start = 'en';
+    try { start = localStorage.getItem('separ-lang') || ((navigator.language || 'en').slice(0, 2)); } catch {}
+    setLang(['en', 'de', 'fa'].includes(start) ? start : 'en');
+  </script>
+</body>
+</html>

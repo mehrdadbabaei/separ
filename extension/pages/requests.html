@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="reqTitle"></title>
+  <link rel="icon" href="../icons/icon16.png">
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1f2328; --muted: #6e7781; --line: #d8dee4; --card: #f6f8fa;
+      --accent: #0f766e; --ok: #1a7f37; --warn: #9a6700; --warn-bg: #fff8c5; --block-bg: #ffebe9;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16191d; --fg: #e6e6e6; --muted: #9aa4ae; --line: #343a40; --card: #22262b;
+              --ok: #3fb950; --warn: #d29922; --warn-bg: #3a3000; --block-bg: #3d1418; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+    header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    header img { width: 28px; height: 28px; }
+    h1 { font-size: 20px; margin: 0; }
+    .page { color: var(--muted); word-break: break-all; flex: 1; min-width: 200px; }
+    p.help { color: var(--muted); margin: 4px 0 14px; font-size: 13px; }
+    .controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 10px;
+                padding: 10px 12px; background: var(--card); border-radius: 10px; }
+    .controls input[type=text] { flex: 1; min-width: 180px; padding: 7px 10px; border: 1px solid var(--line);
+                                 border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 14px; }
+    .controls label { display: flex; align-items: center; gap: 5px; white-space: nowrap; cursor: pointer; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg button { border: 0; background: var(--bg); color: var(--fg); padding: 6px 12px; cursor: pointer; font-size: 13px; }
+    .seg button.active { background: var(--accent); color: #fff; }
+    .summary { color: var(--muted); font-size: 13px; margin: 6px 2px 8px; }
+    .msg { margin: 6px 2px 10px; padding: 8px 12px; border-radius: 8px; background: var(--card); display: none; }
+    .msg.show { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line);
+         position: sticky; top: 0; background: var(--bg); }
+    td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    td.addr { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; word-break: break-all; }
+    td.num { text-align: right; color: var(--muted); width: 1%; white-space: nowrap; }
+    td.types { color: var(--muted); font-size: 12.5px; }
+    td.act { width: 1%; white-space: nowrap; text-align: right; }
+    tr.blocked td.addr { text-decoration: line-through; color: var(--muted); }
+    tr.sus { background: var(--warn-bg); }
+    .badge { display: inline-block; font-family: system-ui, sans-serif; font-size: 11px; padding: 1px 6px; border-radius: 10px;
+             margin-left: 6px; text-decoration: none; vertical-align: 1px; }
+    .b-blocked { background: var(--block-bg); color: var(--accent); }
+    .b-own { background: var(--card); color: var(--muted); border: 1px solid var(--line); }
+    .b-sus { background: var(--warn); color: #fff; }
+    .b-rule { background: var(--accent); color: #fff; }
+    button.btn { padding: 5px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg);
+                 color: var(--fg); cursor: pointer; font-size: 13px; }
+    button.btn.block { border-color: var(--accent); color: var(--accent); }
+    button.btn.block:hover { background: var(--accent); color: #fff; }
+    button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../icons/icon48.png" alt="">
+    <h1 data-i18n="reqTitle"></h1>
+    <span class="page" id="page"></span>
+    <button class="btn" id="reload" data-i18n="reqReload"></button>
+  </header>
+  <p class="help" data-i18n="reqHelp"></p>
+
+  <div class="controls">
+    <input type="text" id="search" data-i18n-placeholder="reqSearch">
+    <span class="seg">
+      <button id="viewDomains" class="active" data-i18n="reqViewDomains"></button>
+      <button id="viewUrls" data-i18n="reqViewUrls"></button>
+    </span>
+    <label><input type="checkbox" id="onlyThird" checked> <span data-i18n="reqOnlyThird"></span></label>
+    <label><input type="checkbox" id="onlySus"> <span data-i18n="reqOnlySuspicious"></span></label>
+  </div>
+
+  <div class="msg" id="msg"><span id="msgText"></span><button class="btn primary" id="msgReload" data-i18n="reqReload"></button></div>
+  <div class="summary" id="summary"></div>
+  <table>
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+</div>
+<script src="../lib/i18n.js"></script>
+<script src="requests.js"></script>
+</body>
+</html>

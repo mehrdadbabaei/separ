@@ -1,0 +1,761 @@
+{
+  "extName": {
+    "message": "Separ – Ad Blocker"
+  },
+  "extDescription": {
+    "message": "Blocks ads, trackers, pop-ups and cookie banners – with phishing protection and an assistant for sites that break."
+  },
+  "appTitle": {
+    "message": "Separ"
+  },
+  "statusOn": {
+    "message": "Ads are being blocked"
+  },
+  "statusOffSite": {
+    "message": "Turned off on this site"
+  },
+  "statusOffAll": {
+    "message": "Ad blocker is turned off completely"
+  },
+  "countLabel": {
+    "message": "blocked requests on this page"
+  },
+  "siteToggle": {
+    "message": "Block on this site"
+  },
+  "noSite": {
+    "message": "The ad blocker cannot work on this page (internal browser page)."
+  },
+  "pickButton": {
+    "message": "🎯 Block an element on this page"
+  },
+  "optionsButton": {
+    "message": "⚙️ Settings and filter lists"
+  },
+  "globalToggle": {
+    "message": "Ad blocker turned on"
+  },
+  "optionsTitle": {
+    "message": "Separ – Settings"
+  },
+  "globalToggleTitle": {
+    "message": "Ad blocker on/off"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Automatic (browser language)"
+  },
+  "tabLists": {
+    "message": "Filter lists"
+  },
+  "tabAllow": {
+    "message": "Exceptions"
+  },
+  "tabCustom": {
+    "message": "My filters"
+  },
+  "tabBackup": {
+    "message": "Backup"
+  },
+  "builtinHeading": {
+    "message": "Built-in lists"
+  },
+  "listsInfo": {
+    "message": "Built in: version $1. The lists update themselves once a week. If a site does not work properly, use the “Fix this site” assistant in the popup."
+  },
+  "unknown": {
+    "message": "unknown"
+  },
+  "listStats": {
+    "message": "$1 · $2 network rules, $3 hiding rules"
+  },
+  "listDesc_easylist": {
+    "message": "Ads on international websites"
+  },
+  "listDesc_easylist_de": {
+    "message": "Ads on German websites"
+  },
+  "listDesc_adguard_base": {
+    "message": "Large international ad list by AdGuard"
+  },
+  "listDesc_persian": {
+    "message": "Ads on Persian websites"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Trackers and analytics scripts"
+  },
+  "listDesc_cookies": {
+    "message": "Cookie notices and consent pop-ups"
+  },
+  "subsHeading": {
+    "message": "More lists by address"
+  },
+  "subsHelp": {
+    "message": "Any filter list in Adblock Plus or uBlock format can be added here, for example from <a href=\"https://filterlists.com\" target=\"_blank\">filterlists.com</a>. These lists are updated automatically every 3 days."
+  },
+  "add": {
+    "message": "Add"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "subsEmpty": {
+    "message": "No additional lists."
+  },
+  "subsUpdateAll": {
+    "message": "Update all now"
+  },
+  "subStats": {
+    "message": "$1 · $2 rules · updated $3"
+  },
+  "subError": {
+    "message": "Error on last update: $1"
+  },
+  "subInvalidUrl": {
+    "message": "Please enter an address starting with http:// or https://."
+  },
+  "subLoading": {
+    "message": "Loading list …"
+  },
+  "subAdded": {
+    "message": "“$1” added ($2 rules)."
+  },
+  "errAlreadyAdded": {
+    "message": "This list has already been added."
+  },
+  "errLoadList": {
+    "message": "The list could not be loaded: $1"
+  },
+  "ruleStat": {
+    "message": "My rules + additional lists: $1 of $2 possible network rules"
+  },
+  "allowHeading": {
+    "message": "Sites where the ad blocker is off"
+  },
+  "allowHelp": {
+    "message": "If a site does not work properly, you can turn the ad blocker off there – easiest with the switch in the popup. Also applies to all subdomains (e.g. <code>example.com</code> → <code>shop.example.com</code>)."
+  },
+  "allowEmpty": {
+    "message": "No exceptions – the ad blocker is active everywhere."
+  },
+  "customHeading": {
+    "message": "My filters"
+  },
+  "customHelp": {
+    "message": "One rule per line. Tip: leave out “domain=…”, then no site name is in your filters."
+  },
+  "syntaxBlockDomain": {
+    "message": "block a whole domain"
+  },
+  "syntaxBlockUrl": {
+    "message": "block specific addresses"
+  },
+  "syntaxAllow": {
+    "message": "explicitly allow something"
+  },
+  "syntaxHideSite": {
+    "message": "hide an element on one site"
+  },
+  "syntaxHideAll": {
+    "message": "hide an element on all sites"
+  },
+  "syntaxComment": {
+    "message": "is ignored"
+  },
+  "syntaxCommentExample": {
+    "message": "! comment"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "customSaved": {
+    "message": "Saved: $1 rules active."
+  },
+  "customSavedSkipped": {
+    "message": "Saved: $1 rules active, $2 lines not usable."
+  },
+  "backupHeading": {
+    "message": "Back up settings"
+  },
+  "backupHelp": {
+    "message": "Saves exceptions, your own filters, additional lists and turned-off lists to a file – for example to move them to another computer."
+  },
+  "export": {
+    "message": "Export"
+  },
+  "import": {
+    "message": "Import …"
+  },
+  "importDone": {
+    "message": "Settings imported."
+  },
+  "importFailed": {
+    "message": "Import failed: $1"
+  },
+  "importNotBackup": {
+    "message": "not a backup of this ad blocker"
+  },
+  "contextMenu": {
+    "message": "Block an element on this page …"
+  },
+  "pickerTitle": {
+    "message": "Block element"
+  },
+  "pickerHint": {
+    "message": "Move the mouse over the ad and click it. Press Esc to cancel."
+  },
+  "pickerPlaceholder": {
+    "message": "Nothing selected yet"
+  },
+  "pickerBigger": {
+    "message": "Larger"
+  },
+  "pickerBiggerTitle": {
+    "message": "Select the surrounding element"
+  },
+  "pickerCancel": {
+    "message": "Cancel"
+  },
+  "pickerBlock": {
+    "message": "Block"
+  },
+  "pickerCountOne": {
+    "message": "1 element"
+  },
+  "pickerCountMany": {
+    "message": "$1 elements"
+  },
+  "pickerInvalid": {
+    "message": "Invalid selector"
+  },
+  "reqButton": {
+    "message": "📋 Addresses of this page"
+  },
+  "reqTitle": {
+    "message": "Addresses of this page"
+  },
+  "reqHelp": {
+    "message": "Everything the page has loaded. Addresses that look like ads are marked yellow. Tip for video ads: reload the page, start the video and click “Block” here while the ad is playing. If something stops working afterwards, simply choose “Undo”."
+  },
+  "reqReload": {
+    "message": "Reload page"
+  },
+  "reqSearch": {
+    "message": "Search address …"
+  },
+  "reqViewDomains": {
+    "message": "By domain"
+  },
+  "reqViewUrls": {
+    "message": "Single addresses"
+  },
+  "reqOnlyThird": {
+    "message": "Only third-party"
+  },
+  "reqOnlySuspicious": {
+    "message": "Only suspicious"
+  },
+  "reqSummary": {
+    "message": "$1 addresses loaded, $2 of them blocked · $3 shown"
+  },
+  "reqColDomain": {
+    "message": "Domain"
+  },
+  "reqColRequests": {
+    "message": "Requests"
+  },
+  "reqColTypes": {
+    "message": "Type"
+  },
+  "reqColStatus": {
+    "message": "Status"
+  },
+  "reqColAddress": {
+    "message": "Address"
+  },
+  "reqBlock": {
+    "message": "Block"
+  },
+  "reqAllow": {
+    "message": "Allow"
+  },
+  "reqUndo": {
+    "message": "Undo"
+  },
+  "reqBlocked": {
+    "message": "blocked"
+  },
+  "reqPartlyBlocked": {
+    "message": "$1 blocked"
+  },
+  "reqOwnSite": {
+    "message": "this site"
+  },
+  "reqSuspicious": {
+    "message": "suspicious"
+  },
+  "reqOwnRule": {
+    "message": "my rule"
+  },
+  "reqRuleAdded": {
+    "message": "Rule added: $1 – reload the page for it to take effect."
+  },
+  "reqRuleRemoved": {
+    "message": "Rule removed: $1 – reload the page."
+  },
+  "reqEmpty": {
+    "message": "No addresses recorded yet. Reload the page so everything is captured."
+  },
+  "reqNoMatch": {
+    "message": "No address matches the filters."
+  },
+  "reqNoTab": {
+    "message": "Please open this from the ad blocker popup."
+  },
+  "status_loaded": {
+    "message": "loaded"
+  },
+  "status_blocked": {
+    "message": "blocked"
+  },
+  "status_failed": {
+    "message": "error"
+  },
+  "status_pending": {
+    "message": "loading …"
+  },
+  "type_main_frame": {
+    "message": "Page"
+  },
+  "type_sub_frame": {
+    "message": "Frame"
+  },
+  "type_script": {
+    "message": "Script"
+  },
+  "type_image": {
+    "message": "Image"
+  },
+  "type_stylesheet": {
+    "message": "CSS"
+  },
+  "type_xmlhttprequest": {
+    "message": "Data"
+  },
+  "type_media": {
+    "message": "Video/Audio"
+  },
+  "type_font": {
+    "message": "Font"
+  },
+  "type_ping": {
+    "message": "Ping"
+  },
+  "type_websocket": {
+    "message": "WebSocket"
+  },
+  "type_object": {
+    "message": "Object"
+  },
+  "type_csp_report": {
+    "message": "Report"
+  },
+  "type_other": {
+    "message": "Other"
+  },
+  "fixButton": {
+    "message": "🔧 Site not working properly?"
+  },
+  "fixTitle": {
+    "message": "Fix this site"
+  },
+  "fixIntro": {
+    "message": "The assistant finds out which part of the ad blocker breaks this site. It turns off single parts for this site only, reloads it and asks you whether it works now. At the end only the smallest necessary exception is saved – ads stay blocked otherwise."
+  },
+  "fixStart": {
+    "message": "Start test"
+  },
+  "fixCancel": {
+    "message": "Cancel"
+  },
+  "fixClose": {
+    "message": "Close"
+  },
+  "fixYes": {
+    "message": "Yes, it works"
+  },
+  "fixNo": {
+    "message": "No, still broken"
+  },
+  "fixStep": {
+    "message": "Test $1"
+  },
+  "fixQuestion": {
+    "message": "Does the site work properly now?"
+  },
+  "fixTestingAll": {
+    "message": "Ad blocker turned off for this site, reloading the page …"
+  },
+  "fixStepAll": {
+    "message": "The ad blocker is completely off on this site right now. Try what did not work before."
+  },
+  "fixTestingCosmetic": {
+    "message": "Only element hiding is off, reloading the page …"
+  },
+  "fixStepCosmetic": {
+    "message": "Ads are still blocked, only element hiding is off."
+  },
+  "fixTestingHosts": {
+    "message": "Allowing $1 blocked addresses for the test, reloading the page …"
+  },
+  "fixStepHosts": {
+    "message": "$1 of $2 blocked addresses are allowed for the test:"
+  },
+  "fixTestingFinal": {
+    "message": "Last test: element hiding back on, reloading the page …"
+  },
+  "fixStepFinal": {
+    "message": "Only these address(es) are allowed, everything else is blocked again:"
+  },
+  "fixDone": {
+    "message": "Result"
+  },
+  "fixResultNotUs": {
+    "message": "The site does not work even without the ad blocker – so the problem is the site itself. Nothing was changed."
+  },
+  "fixResultCosmetic": {
+    "message": "Element hiding breaks this site. If you save, nothing will be hidden on this site any more – ad addresses stay blocked. The site name is not stored, only an unreadable fingerprint."
+  },
+  "fixResultHosts": {
+    "message": "The site needs these address(es). If you save, they are allowed – without storing the name of this site. Video ads coming through them are fast-forwarded by Separ:"
+  },
+  "fixResultHostsCosmetic": {
+    "message": "The site needs these address(es) and does not tolerate element hiding. If you save, they are allowed and element hiding is turned off on this site. The site name is not stored:"
+  },
+  "fixResultAll": {
+    "message": "It could not be narrowed down to single rules. If you save, the ad blocker is turned off completely on this site. The site then appears in the “Exceptions” list (Chrome needs the name for that)."
+  },
+  "fixSave": {
+    "message": "Save exception"
+  },
+  "fixDiscard": {
+    "message": "Discard"
+  },
+  "fixSaved": {
+    "message": "Saved. The page was reloaded and should work now. You can find the exception in the settings."
+  },
+  "fixNoSite": {
+    "message": "The assistant cannot work on this page."
+  },
+  "popupClosed": {
+    "message": "Pop-up ad from $1 closed and blocked"
+  },
+  "popupUndo": {
+    "message": "Undo"
+  },
+  "tabPopups": {
+    "message": "Pop-up killer"
+  },
+  "popupHeading": {
+    "message": "Pop-up killer"
+  },
+  "popupHelp": {
+    "message": "Pop-up ads open new tabs with made-up names like “lomavirepusa.example” that change all the time – filter lists cannot keep up. The pop-up killer recognizes such names, closes the tab right away and blocks the domain everywhere from then on. Only the ad domain is stored, never the site you were on."
+  },
+  "popupToggle": {
+    "message": "Pop-up killer turned on"
+  },
+  "popupBlockedHeading": {
+    "message": "Automatically blocked domains"
+  },
+  "popupBlockedEmpty": {
+    "message": "None yet – as soon as an ad pop-up is closed, it appears here."
+  },
+  "popupAllowHeading": {
+    "message": "Allowed domains (never close)"
+  },
+  "popupAllowEmpty": {
+    "message": "None."
+  },
+  "popupLogHeading": {
+    "message": "Recently closed pop-ups"
+  },
+  "popupLogEmpty": {
+    "message": "No pop-ups closed yet."
+  },
+  "popupLogEntry": {
+    "message": "closed $1"
+  },
+  "popupAllowBtn": {
+    "message": "Allow"
+  },
+  "cosmeticOffHeading": {
+    "message": "Sites where nothing is hidden"
+  },
+  "cosmeticOffHelp": {
+    "message": "Ad addresses are still blocked there, only element hiding is off. Created by the “Fix this site” assistant."
+  },
+  "cosmeticOffEmpty": {
+    "message": "None."
+  },
+  "listsUpdateNow": {
+    "message": "Update lists now"
+  },
+  "listsUpdating": {
+    "message": "Loading the newest lists … (may take a minute)"
+  },
+  "listsUpdated": {
+    "message": "$1 lists updated."
+  },
+  "listsUpdateErrors": {
+    "message": "Partly failed: $1"
+  },
+  "listUpdateInfo": {
+    "message": "Updated $1 · $2 new, $3 removed rules"
+  },
+  "listDesc_malware": {
+    "message": "Sites that spread malware"
+  },
+  "listDesc_phishing": {
+    "message": "Fake sites that steal passwords or bank details"
+  },
+  "listDesc_annoyances": {
+    "message": "Newsletter pop-ups, “open in app” banners, chat bubbles, notification prompts"
+  },
+  "statusPaused": {
+    "message": "Paused"
+  },
+  "pause5": {
+    "message": "⏸ Pause 5 min"
+  },
+  "pauseSession": {
+    "message": "⏸ Until restart"
+  },
+  "resume": {
+    "message": "▶ Resume"
+  },
+  "pausedUntil": {
+    "message": "Paused until $1"
+  },
+  "pausedSession": {
+    "message": "Paused until the browser restarts"
+  },
+  "blockedToday": {
+    "message": "Blocked today: $1"
+  },
+  "tabExtras": {
+    "message": "Extras"
+  },
+  "tabStats": {
+    "message": "Statistics"
+  },
+  "extrasHeading": {
+    "message": "Extras"
+  },
+  "optCookieReject": {
+    "message": "🍪 Reject cookie banners automatically"
+  },
+  "optCookieRejectDesc": {
+    "message": "Clicks “Reject” or “Only necessary” in cookie prompts instead of just hiding the banner."
+  },
+  "optVideoAdSkip": {
+    "message": "⏩ Skip video ads"
+  },
+  "optVideoAdSkipDesc": {
+    "message": "Ads in common video players are muted and fast-forwarded, “Skip” is clicked automatically."
+  },
+  "optAntiAdblock": {
+    "message": "🛡️ Remove ad blocker walls"
+  },
+  "optAntiAdblockDesc": {
+    "message": "Removes messages like “Please disable your ad blocker” and makes the page usable again."
+  },
+  "optStripParams": {
+    "message": "🔗 Remove tracking parameters from links"
+  },
+  "optStripParamsDesc": {
+    "message": "Deletes utm_…, fbclid, gclid and similar parameters from addresses, so sites cannot see where you came from."
+  },
+  "optSync": {
+    "message": "☁️ Sync with Chrome account"
+  },
+  "optSyncDesc": {
+    "message": "Exceptions, your own filters and settings are copied to your other devices via your Chrome account."
+  },
+  "shortcutsHeading": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHelp": {
+    "message": "You can change the shortcuts in Chrome."
+  },
+  "shortcutsChange": {
+    "message": "Change shortcuts"
+  },
+  "shortcutNone": {
+    "message": "not set"
+  },
+  "cmdPick": {
+    "message": "Block an element on this page"
+  },
+  "cmdPause": {
+    "message": "Pause / resume the ad blocker"
+  },
+  "statsHeading": {
+    "message": "What the ad blocker has done for you"
+  },
+  "statsToday": {
+    "message": "blocked today"
+  },
+  "statsTotal": {
+    "message": "blocked in total"
+  },
+  "statsPopups": {
+    "message": "pop-ups closed"
+  },
+  "statsData": {
+    "message": "data saved"
+  },
+  "statsTime": {
+    "message": "loading time saved"
+  },
+  "statsNote": {
+    "message": "Counted since $1, on this computer only. Only the number per day is stored – no site names. Private (incognito) windows are never counted. Data and time are estimates (about 25 KB and 40 ms per blocked request)."
+  },
+  "statsDays": {
+    "message": "Last 14 days"
+  },
+  "statsReset": {
+    "message": "Reset statistics"
+  },
+  "dangerTitle": {
+    "message": "Dangerous site blocked"
+  },
+  "dangerText": {
+    "message": "This site is on a list of sites that spread malware or steal passwords and bank details. The ad blocker therefore did not open it."
+  },
+  "dangerBack": {
+    "message": "Back to safety"
+  },
+  "dangerProceed": {
+    "message": "Open anyway"
+  },
+  "dangerSmall": {
+    "message": "“Open anyway” only applies until you restart the browser. Never enter passwords or bank details on such sites."
+  },
+  "donate": {
+    "message": "❤️ Support Separ"
+  },
+  "clearAll": {
+    "message": "Delete all"
+  },
+  "hiddenInfo": {
+    "message": "Hidden with “Block an element”: $1 elements on $2 sites. The site names are not stored, only an unreadable fingerprint (hash)."
+  },
+  "cosmeticOffInfo": {
+    "message": "$1 sites. The site names are not stored, only an unreadable fingerprint (hash)."
+  },
+  "listDesc_adult": {
+    "message": "Pornography and other adult sites – off by default"
+  },
+  "adultTitle": {
+    "message": "Adult site blocked"
+  },
+  "adultText": {
+    "message": "This site is on the “Adult content (18+)” list, which is turned on in Separ."
+  },
+  "adultBack": {
+    "message": "Back"
+  },
+  "adultSmall": {
+    "message": "You can turn the list on and off under Settings → Filter lists. “Open anyway” applies until the browser restarts."
+  },
+  "listDesc_ublock": {
+    "message": "Pop-ups and ads on streaming, download and adult sites"
+  },
+  "popupClosedHidden": {
+    "message": "Pop-up ad closed and blocked"
+  },
+  "hiddenListHeading": {
+    "message": "🔒 Hidden list"
+  },
+  "hiddenListHelp": {
+    "message": "Moves all domain rules from the field above – block (||ads.example.com^) and allow (@@||site.example^) – into a hidden list. They keep working but are not visible anywhere: only an unreadable fingerprint is stored. Other rules (e.g. ##.ad-box) stay in the field."
+  },
+  "hideButton": {
+    "message": "Move to hidden list"
+  },
+  "hiddenListInfo": {
+    "message": "Hidden list: $1 addresses"
+  },
+  "hiddenListClear": {
+    "message": "Empty hidden list"
+  },
+  "hideConfirm": {
+    "message": "The domain rules are removed from the field and hidden. Afterwards you cannot view or edit them one by one – only empty the whole hidden list. Continue?"
+  },
+  "hideDone": {
+    "message": "$1 addresses moved to the hidden list."
+  },
+  "hideNothing": {
+    "message": "The field contains no domain rule that can be hidden. Possible are ||ads.example.com^ and @@||site.example^ (without “domain=…”)."
+  },
+  "hiddenListClearConfirm": {
+    "message": "Delete the whole hidden list? This cannot be undone."
+  },
+  "fixTestingDecoy": {
+    "message": "$1 blocked addresses get an empty stand-in for the test, reloading the page …"
+  },
+  "fixStepDecoy": {
+    "message": "The $1 blocked addresses now get an empty stand-in: the page believes the ads were loaded, but none appear. Does the video / the page work now?"
+  },
+  "fixStepDecoyPart": {
+    "message": "$1 of $2 addresses get an empty stand-in:"
+  },
+  "fixStepFinalDecoy": {
+    "message": "Only these address(es) get a stand-in, element hiding is back on:"
+  },
+  "fixResultDecoy": {
+    "message": "Found: the page only needs a stand-in for these address(es). If you save, it gets an empty file from now on – the page works, ads and pop-ups stay away:"
+  },
+  "fixResultDecoyCosmetic": {
+    "message": "Found: these address(es) get an empty stand-in, and element hiding is turned off on this site. Ads and pop-ups stay away:"
+  },
+  "reqDecoy": {
+    "message": "Stand-in"
+  },
+  "reqDecoyTitle": {
+    "message": "Answer with an empty file instead of blocking: the page works, ads stay away"
+  },
+  "reqAllowTitle": {
+    "message": "Allow the real address (ads may appear then)"
+  },
+  "reqDecoyAdded": {
+    "message": "$1 now gets an empty stand-in – reload the page."
+  },
+  "reqDecoyRemoved": {
+    "message": "Stand-in for $1 removed – reload the page."
+  },
+  "reqDecoyBadge": {
+    "message": "stand-in"
+  },
+  "decoyHeading": {
+    "message": "Stand-ins"
+  },
+  "decoyHelp": {
+    "message": "These ad addresses are not blocked but answered with an empty file. So sites that detect ad blockers still work – without ads and pop-ups. Created by the “Fix this site” assistant or in the address list."
+  },
+  "decoyEmpty": {
+    "message": "None."
+  },
+  "listDesc_ublock_quick": {
+    "message": "Current fixes against ad blocker detection on specific sites"
+  },
+  "scriptletUpdateInfo": {
+    "message": "Script rules (against ad blocker detection, pop-ups, video ads) updated $1 · sites with newer rules: $2"
+  },
+  "scriptletUpdateNone": {
+    "message": "Script rules (against ad blocker detection, pop-ups, video ads): built-in version, updated weekly together with the lists"
+  }
+}

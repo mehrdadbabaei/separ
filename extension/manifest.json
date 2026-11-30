@@ -1,0 +1,137 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "version": "4.13.0",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "unlimitedStorage",
+    "declarativeNetRequest",
+    "scripting",
+    "webNavigation",
+    "webRequest",
+    "declarativeNetRequestFeedback",
+    "contextMenus",
+    "alarms",
+    "sidePanel"
+  ],
+  "options_page": "pages/options.html",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ad_rules",
+        "enabled": true,
+        "path": "rules/own.json"
+      },
+      {
+        "id": "easylist",
+        "enabled": true,
+        "path": "rules/easylist.json"
+      },
+      {
+        "id": "easylist_de",
+        "enabled": true,
+        "path": "rules/easylist_de.json"
+      },
+      {
+        "id": "adguard_base",
+        "enabled": true,
+        "path": "rules/adguard_base.json"
+      },
+      {
+        "id": "persian",
+        "enabled": true,
+        "path": "rules/persian.json"
+      },
+      {
+        "id": "easyprivacy",
+        "enabled": true,
+        "path": "rules/easyprivacy.json"
+      },
+      {
+        "id": "cookies",
+        "enabled": true,
+        "path": "rules/cookies.json"
+      },
+      {
+        "id": "malware",
+        "enabled": true,
+        "path": "rules/malware.json"
+      },
+      {
+        "id": "phishing",
+        "enabled": true,
+        "path": "rules/phishing.json"
+      },
+      {
+        "id": "adult",
+        "enabled": false,
+        "path": "rules/adult.json"
+      },
+      {
+        "id": "ublock",
+        "enabled": true,
+        "path": "rules/ublock.json"
+      },
+      {
+        "id": "ublock_quick",
+        "enabled": true,
+        "path": "rules/ublock_quick.json"
+      },
+      {
+        "id": "annoyances",
+        "enabled": true,
+        "path": "rules/annoyances.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "pages/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "__MSG_extName__"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "pick-element": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "__MSG_cmdPick__"
+    },
+    "toggle-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "__MSG_cmdPause__"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pages/blocked.html",
+        "data/decoy/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

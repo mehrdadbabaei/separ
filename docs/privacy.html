@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separ – Datenschutz / Privacy</title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f2328; --muted: #57606a; --line: #d8dee4; --accent: #0f766e; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #16191d; --fg: #e6e6e6; --muted: #9aa4ae; --line: #343a40; --accent: #2dd4bf; } }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    h2 { font-size: 20px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+    h3 { font-size: 16px; margin: 20px 0 4px; }
+    nav a { color: var(--accent); margin-right: 14px; }
+    .muted { color: var(--muted); }
+    section[lang="fa"] { direction: rtl; text-align: right; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Separ – Ad Blocker</h1>
+  <p class="muted">Stand / Last updated: 29.11.2026</p>
+  <nav><a href="#de">Deutsch</a><a href="#en">English</a><a href="#fa">فارسی</a></nav>
+
+  <section id="de" lang="de">
+    <h2>Datenschutzerklärung</h2>
+    <p><strong>Kurz gesagt: Separ sammelt keine Daten und schickt nichts an den Entwickler oder an Dritte.</strong></p>
+    <h3>Was auf deinem Computer gespeichert wird</h3>
+    <p>Deine Einstellungen (Ausnahmen, eigene Filter, Sprache usw.) und eine Statistik der blockierten Anfragen
+      (nur die Anzahl pro Tag). Diese Daten bleiben im Speicher der Erweiterung in deinem Browser.</p>
+    <p><strong>Keine Liste besuchter Seiten:</strong> Separ speichert nicht, welche Webseiten du besuchst.
+      Wo eine Einstellung nur für eine bestimmte Seite gilt (ausgeblendete Elemente, Ausblenden aus), wird statt des
+      Seitennamens nur ein nicht lesbarer Fingerabdruck (Hash) gespeichert. Nur Seiten, auf denen du Separ selbst
+      komplett ausschaltest, stehen mit Namen in der Liste „Ausnahmen“, weil Chrome den Namen dafür braucht.
+      Private Fenster (Inkognito) werden nie gezählt oder gespeichert. Die Liste „Adressen dieser Seite“ wird
+      gelöscht, sobald du den Tab schließt.</p>
+    <h3>Zugriff auf Webseiten</h3>
+    <p>Um Werbung zu blockieren, muss Separ die Adressen der Anfragen sehen, die Webseiten laden, und Elemente
+      in Webseiten ausblenden können. Diese Informationen werden ausschließlich lokal verarbeitet und nicht übertragen.</p>
+    <h3>Verbindungen ins Internet</h3>
+    <p>Separ lädt einmal pro Woche neue Versionen der Filterlisten direkt von deren Anbietern (z. B. easylist.to,
+      GitHub, Codeberg, GitLab). Listen, die du selbst per Adresse hinzufügst, werden von dieser Adresse geladen.
+      Dabei werden keine persönlichen Daten mitgeschickt.</p>
+    <h3>Synchronisierung (optional, standardmäßig aus)</h3>
+    <p>Wenn du die Synchronisierung einschaltest, werden deine Einstellungen über den Chrome-Sync deines
+      Google-Kontos auf deine anderen Geräte übertragen. Dafür gilt die Datenschutzerklärung von Google.
+      Der Entwickler hat darauf keinen Zugriff.</p>
+    <h3>Keine Werbung, kein Verkauf von Daten</h3>
+    <p>Separ zeigt keine eigene Werbung, verwendet keine Analyse-Dienste und verkauft oder teilt keine Daten.</p>
+    <h3>Kontakt</h3>
+    <p>Fragen bitte über die Issues des GitHub-Projekts von Separ.</p>
+  </section>
+
+  <section id="en" lang="en">
+    <h2>Privacy Policy</h2>
+    <p><strong>In short: Separ collects no data and sends nothing to the developer or to third parties.</strong></p>
+    <h3>What is stored on your computer</h3>
+    <p>Your settings (exceptions, own filters, language, etc.) and statistics of blocked requests (only the count
+      per day). This data stays in the extension's storage in your browser.</p>
+    <p><strong>No list of visited sites:</strong> Separ does not store which websites you visit. Where a setting
+      applies to one site only (hidden elements, element hiding off), only an unreadable fingerprint (hash) is stored
+      instead of the site name. Only sites where you switch Separ off completely appear by name in the "Exceptions"
+      list, because Chrome needs the name for that. Private (incognito) windows are never counted or stored.
+      The "Addresses of this page" list is deleted as soon as you close the tab.</p>
+    <h3>Access to websites</h3>
+    <p>To block ads, Separ needs to see the addresses of the requests websites make and to hide elements on
+      websites. This information is processed only locally and never transmitted.</p>
+    <h3>Internet connections</h3>
+    <p>Once a week Separ downloads new versions of the filter lists directly from their providers (e.g. easylist.to,
+      GitHub, Codeberg, GitLab). Lists you add by address are downloaded from that address. No personal data is sent.</p>
+    <h3>Sync (optional, off by default)</h3>
+    <p>If you turn sync on, your settings are copied to your other devices via Chrome Sync of your Google account.
+      Google's privacy policy applies. The developer has no access to this data.</p>
+    <h3>No ads, no selling of data</h3>
+    <p>Separ shows no ads of its own, uses no analytics services and does not sell or share any data.</p>
+    <h3>Contact</h3>
+    <p>Please use the issues of Separ's GitHub project.</p>
+  </section>
+
+  <section id="fa" lang="fa">
+    <h2>حریم خصوصی</h2>
+    <p><strong>به‌طور خلاصه: سپر هیچ داده‌ای جمع نمی‌کند و چیزی برای توسعه‌دهنده یا دیگران نمی‌فرستد.</strong></p>
+    <h3>چه چیزی روی کامپیوتر تو ذخیره می‌شود</h3>
+    <p>تنظیمات تو (استثناها، فیلترهای خودت، زبان و غیره) و آمار درخواست‌های مسدودشده (فقط تعداد در هر روز).
+      این داده‌ها در حافظه افزونه در مرورگر خودت می‌مانند.</p>
+    <p><strong>بدون فهرست سایت‌های بازدیدشده:</strong> سپر ذخیره نمی‌کند که از کدام سایت‌ها بازدید می‌کنی. جایی که تنظیمی
+      فقط برای یک سایت است، به‌جای نام سایت فقط یک اثر انگشت غیرقابل‌خواندن (هش) ذخیره می‌شود. پنجره‌های ناشناس هرگز
+      شمرده یا ذخیره نمی‌شوند. فهرست آدرس‌ها با بستن زبانه پاک می‌شود.</p>
+    <h3>دسترسی به وب‌سایت‌ها</h3>
+    <p>برای مسدود کردن تبلیغات، سپر باید آدرس درخواست‌های سایت‌ها را ببیند و بتواند بخش‌هایی از صفحه را پنهان کند.
+      این اطلاعات فقط به‌صورت محلی پردازش می‌شوند و منتقل نمی‌شوند.</p>
+    <h3>اتصال به اینترنت</h3>
+    <p>سپر هفته‌ای یک بار نسخه‌های جدید فهرست‌های فیلتر را مستقیماً از منبع آن‌ها بارگیری می‌کند. هیچ داده شخصی فرستاده نمی‌شود.</p>
+    <h3>همگام‌سازی (اختیاری، به‌طور پیش‌فرض خاموش)</h3>
+    <p>اگر همگام‌سازی را روشن کنی، تنظیمات از طریق Chrome Sync حساب گوگل تو منتقل می‌شوند. توسعه‌دهنده به آن دسترسی ندارد.</p>
+    <h3>بدون تبلیغ، بدون فروش داده</h3>
+    <p>سپر هیچ تبلیغی نشان نمی‌دهد، از سرویس‌های آماری استفاده نمی‌کند و هیچ داده‌ای را نمی‌فروشد یا به اشتراک نمی‌گذارد.</p>
+  </section>
+</main>
+</body>
+</html>

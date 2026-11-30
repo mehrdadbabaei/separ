@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="optionsTitle"></title>
+  <link rel="icon" href="../icons/icon16.png">
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #1f2328; --muted: #6e7781; --line: #d8dee4;
+      --card: #f6f8fa; --accent: #0f766e; --ok: #1a7f37; --warn: #9a6700;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16191d; --fg: #e6e6e6; --muted: #9aa4ae; --line: #343a40; --card: #22262b; --ok: #3fb950; --warn: #d29922; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+    header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    header img { width: 32px; height: 32px; }
+    h1 { font-size: 22px; margin: 0; flex: 1; }
+    nav { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+    nav button { border: 0; background: none; color: var(--muted); padding: 10px 14px; cursor: pointer;
+                 font-size: 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    nav button.active { color: var(--fg); border-bottom-color: var(--accent); font-weight: 600; }
+    section { display: none; }
+    section.active { display: block; }
+    h2 { font-size: 17px; margin: 24px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    p.help { color: var(--muted); margin: 4px 0 12px; }
+    .list { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .item:first-child { border-top: 0; }
+    .item .main { flex: 1; min-width: 0; }
+    .item .name { font-weight: 600; word-break: break-all; }
+    .item .desc { color: var(--muted); font-size: 13px; }
+    .item .error { color: var(--accent); font-size: 13px; }
+    .empty { padding: 14px; color: var(--muted); }
+    input[type=text], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+                                 background: var(--bg); color: var(--fg); font-size: 14px; }
+    textarea { min-height: 260px; font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; resize: vertical; }
+    .row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; align-items: center; }
+    .row input[type=text] { flex: 1; min-width: 200px; }
+    button.btn { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card);
+                 color: var(--fg); cursor: pointer; font-size: 14px; }
+    button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.btn:disabled { opacity: .5; cursor: default; }
+    button.remove { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; padding: 0 6px; }
+    button.remove:hover { color: var(--accent); }
+    .msg { font-size: 13px; }
+    .msg.ok { color: var(--ok); }
+    .msg.err { color: var(--accent); }
+    code, .code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 12.5px; background: var(--card);
+                  padding: 1px 5px; border-radius: 4px; }
+    table.syntax { border-collapse: collapse; margin: 8px 0 16px; }
+    table.syntax td { padding: 4px 12px 4px 0; vertical-align: top; }
+    .switch { position: relative; display: inline-block; width: 38px; height: 22px; flex: none; }
+    .switch input { display: none; }
+    .switch span { position: absolute; inset: 0; border-radius: 11px; background: #8c959f; cursor: pointer; transition: .15s; }
+    .switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .15s; }
+    .switch input:checked + span { background: var(--accent); }
+    .switch input:checked + span::after { left: 19px; }
+    .stat { color: var(--muted); font-size: 13px; }
+    select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-size: 13px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .tile { background: var(--card); border-radius: 10px; padding: 12px 14px; }
+    .tile .v { font-size: 22px; font-weight: 700; }
+    .tile .l { color: var(--muted); font-size: 13px; }
+    .bars { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .bar { flex: 1; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; position: relative; }
+    .bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .bars + h2 { margin-top: 34px; }
+    kbd { font-family: Consolas, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+    [dir="rtl"] .item, [dir="rtl"] .row, [dir="rtl"] header { direction: rtl; }
+    .donate { color: var(--accent); text-decoration: none; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; }
+    .donate:hover { background: var(--card); }
+    .lang { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../icons/icon48.png" alt="">
+    <h1 data-i18n="appTitle"></h1>
+    <a class="donate" href="https://paypal.me/mehrdadbabaei" target="_blank" rel="noopener" data-i18n="donate"></a>
+    <label class="lang"><span data-i18n="language"></span>
+      <select id="language">
+        <option value="auto" data-i18n="languageAuto"></option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+        <option value="fa">فارسی</option>
+      </select>
+    </label>
+    <label class="switch" data-i18n-title="globalToggleTitle"><input type="checkbox" id="enabled"><span></span></label>
+  </header>
+
+  <nav>
+    <button data-tab="lists" class="active" data-i18n="tabLists"></button>
+    <button data-tab="allow" data-i18n="tabAllow"></button>
+    <button data-tab="popups" data-i18n="tabPopups"></button>
+    <button data-tab="extras" data-i18n="tabExtras"></button>
+    <button data-tab="stats" data-i18n="tabStats"></button>
+    <button data-tab="custom" data-i18n="tabCustom"></button>
+    <button data-tab="backup" data-i18n="tabBackup"></button>
+  </nav>
+
+  <!-- Filter lists -->
+  <section id="lists" class="active">
+    <h2 data-i18n="builtinHeading"></h2>
+    <p class="help" id="listsInfo"></p>
+    <div class="row">
+      <button class="btn" id="listsUpdate" data-i18n="listsUpdateNow"></button>
+      <span class="msg" id="listsMsg"></span>
+    </div>
+    <p class="help" id="scriptletStat"></p>
+    <div class="list" id="builtinLists"></div>
+
+    <h2 data-i18n="subsHeading"></h2>
+    <p class="help" data-i18n-html="subsHelp"></p>
+    <div class="row">
+      <input type="text" id="subUrl" placeholder="https://… .txt">
+      <button class="btn primary" id="subAdd" data-i18n="add"></button>
+    </div>
+    <div class="msg" id="subMsg"></div>
+    <div class="list" id="subList"></div>
+    <div class="row">
+      <button class="btn" id="subUpdate" data-i18n="subsUpdateAll"></button>
+      <span class="stat" id="ruleStat"></span>
+    </div>
+  </section>
+
+  <!-- Exceptions -->
+  <section id="allow">
+    <h2 data-i18n="allowHeading"></h2>
+    <p class="help" data-i18n-html="allowHelp"></p>
+    <div class="row">
+      <input type="text" id="allowInput" placeholder="example.com">
+      <button class="btn primary" id="allowAdd" data-i18n="add"></button>
+    </div>
+    <div class="list" id="allowList"></div>
+
+    <h2 data-i18n="decoyHeading"></h2>
+    <p class="help" data-i18n="decoyHelp"></p>
+    <div class="list" id="decoyList"></div>
+
+    <h2 data-i18n="cosmeticOffHeading"></h2>
+    <p class="help" data-i18n="cosmeticOffHelp"></p>
+    <div class="row"><span class="stat" id="cosmeticOffInfo"></span>
+      <button class="btn" id="cosmeticOffClear" data-i18n="clearAll"></button></div>
+  </section>
+
+  <!-- Pop-up killer -->
+  <section id="popups">
+    <h2 data-i18n="popupHeading"></h2>
+    <p class="help" data-i18n="popupHelp"></p>
+    <div class="list"><div class="item">
+      <div class="main name" data-i18n="popupToggle"></div>
+      <label class="switch"><input type="checkbox" id="popupKiller"><span></span></label>
+    </div></div>
+
+    <h2 data-i18n="popupBlockedHeading"></h2>
+    <div class="list" id="autoBlockedList"></div>
+
+    <h2 data-i18n="popupAllowHeading"></h2>
+    <div class="list" id="popupAllowList"></div>
+
+    <h2 data-i18n="popupLogHeading"></h2>
+    <div class="list" id="popupLogList"></div>
+  </section>
+
+  <!-- Extras -->
+  <section id="extras">
+    <h2 data-i18n="extrasHeading"></h2>
+    <div class="list">
+      <div class="item"><div class="main"><div class="name" data-i18n="optCookieReject"></div><div class="desc" data-i18n="optCookieRejectDesc"></div></div>
+        <label class="switch"><input type="checkbox" data-setting="cookieReject"><span></span></label></div>
+      <div class="item"><div class="main"><div class="name" data-i18n="optVideoAdSkip"></div><div class="desc" data-i18n="optVideoAdSkipDesc"></div></div>
+        <label class="switch"><input type="checkbox" data-setting="videoAdSkip"><span></span></label></div>
+      <div class="item"><div class="main"><div class="name" data-i18n="optAntiAdblock"></div><div class="desc" data-i18n="optAntiAdblockDesc"></div></div>
+        <label class="switch"><input type="checkbox" data-setting="antiAdblock"><span></span></label></div>
+      <div class="item"><div class="main"><div class="name" data-i18n="optStripParams"></div><div class="desc" data-i18n="optStripParamsDesc"></div></div>
+        <label class="switch"><input type="checkbox" data-setting="stripParams"><span></span></label></div>
+      <div class="item"><div class="main"><div class="name" data-i18n="optSync"></div><div class="desc" data-i18n="optSyncDesc"></div></div>
+        <label class="switch"><input type="checkbox" data-setting="syncEnabled"><span></span></label></div>
+    </div>
+
+    <h2 data-i18n="shortcutsHeading"></h2>
+    <p class="help" data-i18n="shortcutsHelp"></p>
+    <div class="list" id="shortcutList"></div>
+    <div class="row"><button class="btn" id="shortcutsBtn" data-i18n="shortcutsChange"></button></div>
+  </section>
+
+  <!-- Statistics -->
+  <section id="stats">
+    <h2 data-i18n="statsHeading"></h2>
+    <div class="tiles" id="statTiles"></div>
+    <p class="help" id="statNote"></p>
+    <h2 data-i18n="statsDays"></h2>
+    <div class="bars" id="statBars"></div>
+    <div class="row"><button class="btn" id="statReset" data-i18n="statsReset"></button></div>
+  </section>
+
+  <!-- Own filters -->
+  <section id="custom">
+    <h2 data-i18n="customHeading"></h2>
+    <p class="help" data-i18n="customHelp"></p>
+    <table class="syntax">
+      <tr><td class="code">||ads.example.com^</td><td data-i18n="syntaxBlockDomain"></td></tr>
+      <tr><td class="code">||example.com/banner/*</td><td data-i18n="syntaxBlockUrl"></td></tr>
+      <tr><td class="code">@@||example.com/player.js</td><td data-i18n="syntaxAllow"></td></tr>
+      <tr><td class="code">example.com##.ad-box</td><td data-i18n="syntaxHideSite"></td></tr>
+      <tr><td class="code">##.ad-box</td><td data-i18n="syntaxHideAll"></td></tr>
+      <tr><td class="code" data-i18n="syntaxCommentExample"></td><td data-i18n="syntaxComment"></td></tr>
+    </table>
+    <div class="row"><span class="stat" id="hiddenInfo"></span>
+      <button class="btn" id="hiddenClear" data-i18n="clearAll"></button></div>
+    <textarea id="customText" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="btn primary" id="customSave" data-i18n="save"></button>
+      <span class="msg" id="customMsg"></span>
+    </div>
+
+    <h2 data-i18n="hiddenListHeading"></h2>
+    <p class="help" data-i18n="hiddenListHelp"></p>
+    <div class="row">
+      <button class="btn primary" id="hideFilters" data-i18n="hideButton"></button>
+      <span class="stat" id="hiddenListInfo"></span>
+      <button class="btn" id="hiddenListClear" data-i18n="hiddenListClear"></button>
+    </div>
+    <div class="msg" id="hideMsg"></div>
+  </section>
+
+  <!-- Backup -->
+  <section id="backup">
+    <h2 data-i18n="backupHeading"></h2>
+    <p class="help" data-i18n="backupHelp"></p>
+    <div class="row">
+      <button class="btn" id="exportBtn" data-i18n="export"></button>
+      <button class="btn" id="importBtn" data-i18n="import"></button>
+      <input type="file" id="importFile" accept=".json" hidden>
+      <span class="msg" id="backupMsg"></span>
+    </div>
+  </section>
+</div>
+<script src="../lib/i18n.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

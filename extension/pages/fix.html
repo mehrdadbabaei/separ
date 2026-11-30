@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="fixTitle"></title>
+  <style>
+    :root { --bg: #ffffff; --fg: #1f2328; --muted: #6e7781; --line: #d8dee4; --card: #f6f8fa;
+            --accent: #0f766e; --ok: #1a7f37; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16191d; --fg: #e6e6e6; --muted: #9aa4ae; --line: #343a40; --card: #22262b; --ok: #3fb950; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+           font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    header img { width: 24px; height: 24px; }
+    h1 { font-size: 17px; margin: 0; }
+    .site { color: var(--muted); word-break: break-all; margin-bottom: 14px; }
+    .card { background: var(--card); border-radius: 12px; padding: 14px; }
+    .step { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+    .text { margin: 0 0 12px; }
+    .question { font-weight: 600; font-size: 15px; margin: 4px 0 12px; }
+    .buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg);
+             color: var(--fg); cursor: pointer; font-size: 14px; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.yes { background: var(--ok); border-color: var(--ok); color: #fff; }
+    button:disabled { opacity: .5; cursor: default; }
+    .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent);
+               border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    code { font-family: Consolas, monospace; font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius: 4px; word-break: break-all; }
+    ul { margin: 6px 0 12px; padding-left: 18px; }
+    .cancel { margin-top: 16px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="">
+    <h1 data-i18n="fixTitle"></h1>
+  </header>
+  <div class="site" id="site"></div>
+  <div class="card" id="card"></div>
+  <button class="cancel" id="cancel" data-i18n="fixCancel"></button>
+  <script src="../lib/i18n.js"></script>
+  <script src="fix.js"></script>
+</body>
+</html>

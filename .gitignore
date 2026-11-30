@@ -1,0 +1,7 @@
+.aider*
+dist/
+_metadata/
+# private list: only on this computer, never uploaded
+lists/private.txt
+extension/data/private-list.js
+__pycache__/
