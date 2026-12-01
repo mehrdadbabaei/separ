@@ -33,14 +33,14 @@ Separ blocks ads, trackers, pop-ups and cookie banners on all websites – and h
 • Addresses of this page: see everything a page loads and block or allow it with one click.
 
 ★ Blocking
-• EasyList, EasyList Germany, AdGuard Base, AdGuard German, uBlock filters, PersianBlocker, EasyPrivacy, cookie banners, annoyances
-• Over 50,000 site-specific counter-scripts (from AdGuard and uBlock lists) against ad blocker detection, pop-ups and video ads – the same rules AdGuard uses
+• Uses well-known open-source filter lists for ads, trackers, cookie banners and annoyances, with extra lists for German and Persian websites
+• Over 50,000 site-specific counter-scripts from these lists against ad blocker detection, pop-ups and video ads
 • Protection against malware and phishing sites with a warning page; optional list for adult sites
 • Filter lists and counter-script rules update themselves once a week
 • YouTube and X (Twitter) ads; video ads (VAST, playlists) are removed before the player sees them, others are skipped
 • "Please disable your ad blocker" walls are removed
-• Cookie banners are rejected automatically – also Google, YouTube, X and the common consent tools; "accept or pay" windows of news sites are hidden without accepting
-• Tracking parameters (utm_…, fbclid, gclid …) are removed from links
+• Cookie banners are rejected automatically; "accept or pay" windows of news sites are hidden without accepting
+• Tracking parameters are removed from links
 
 ★ Control
 • Switch per site, pause (5 minutes or until restart), keyboard shortcuts
@@ -70,14 +70,14 @@ Separ blockiert Werbung, Tracker, Popups und Cookie-Banner auf allen Webseiten �
 • Adressen dieser Seite: sieh alles, was eine Seite lädt, und blockiere oder erlaube es mit einem Klick.
 
 ★ Blockieren
-• EasyList, EasyList Germany, AdGuard Base, AdGuard Deutsch, uBlock-Filter, PersianBlocker, EasyPrivacy, Cookie-Banner, Störendes
-• Über 50.000 seitengenaue Gegen-Skripte (aus den Listen von AdGuard und uBlock) gegen Adblock-Erkennung, Popups und Video-Werbung – dieselben Regeln, die AdGuard nutzt
+• Nutzt bekannte Open-Source-Filterlisten gegen Werbung, Tracker, Cookie-Banner und Störendes, dazu eigene Listen für deutsche und persische Webseiten
+• Über 50.000 seitengenaue Gegen-Skripte aus diesen Listen gegen Adblock-Erkennung, Popups und Video-Werbung
 • Schutz vor Malware- und Phishing-Seiten mit Warnseite; optionale Liste für Erwachsenen-Seiten
 • Filterlisten und Gegen-Skript-Regeln aktualisieren sich einmal pro Woche selbst
 • YouTube- und X-Werbung; Video-Werbung (VAST, Playlisten) wird entfernt, bevor der Player sie sieht, sonst übersprungen
 • „Bitte deaktiviere deinen Werbeblocker“-Sperren werden entfernt
-• Cookie-Banner werden automatisch abgelehnt – auch bei Google, YouTube, X und den gängigen Consent-Tools; „Akzeptieren oder zahlen“-Fenster von Nachrichtenseiten werden ausgeblendet, ohne zuzustimmen
-• Tracking-Anhänge (utm_…, fbclid, gclid …) werden aus Links entfernt
+• Cookie-Banner werden automatisch abgelehnt; „Akzeptieren oder zahlen“-Fenster von Nachrichtenseiten werden ausgeblendet, ohne zuzustimmen
+• Tracking-Anhänge werden aus Links entfernt
 
 ★ Kontrolle
 • Schalter pro Seite, Pause (5 Minuten oder bis zum Neustart), Tastenkürzel
@@ -106,13 +106,13 @@ Entwicklung unterstützen: https://paypal.me/mehrdadbabaei
 • آدرس‌های این صفحه: هر چیزی که صفحه بارگیری می‌کند را ببین و با یک کلیک مسدود یا مجاز کن.
 
 ★ مسدودسازی
-• EasyList، AdGuard Base، AdGuard آلمانی، فیلترهای uBlock، PersianBlocker برای سایت‌های فارسی، EasyPrivacy، بنرهای کوکی
-• بیش از ۵۰٬۰۰۰ اسکریپت مقابله‌ای ویژهٔ هر سایت (از فهرست‌های AdGuard و uBlock) علیه تشخیص مسدودکننده، پاپ‌آپ و تبلیغات ویدیویی
+• استفاده از فهرست‌های فیلتر متن‌باز و شناخته‌شده علیه تبلیغات، ردیاب‌ها و بنرهای کوکی، به‌همراه فهرست‌های ویژه برای سایت‌های فارسی و آلمانی
+• بیش از ۵۰٬۰۰۰ اسکریپت مقابله‌ای ویژهٔ هر سایت از همین فهرست‌ها علیه تشخیص مسدودکننده، پاپ‌آپ و تبلیغات ویدیویی
 • محافظت در برابر سایت‌های بدافزار و فیشینگ؛ فهرست اختیاری برای سایت‌های بزرگسالان
 • به‌روزرسانی خودکار هفتگی فهرست‌ها و قوانین اسکریپتی
 • تبلیغات یوتیوب و X؛ تبلیغات ویدیویی پیش از رسیدن به پخش‌کننده حذف یا رد می‌شوند
 • حذف خودکار پیام‌های «مسدودکننده را خاموش کنید»
-• رد خودکار بنرهای کوکی (از جمله گوگل، یوتیوب و X)، حذف پارامترهای ردیابی از لینک‌ها
+• رد خودکار بنرهای کوکی، حذف پارامترهای ردیابی از لینک‌ها
 
 ★ حریم خصوصی
 سپر هیچ داده‌ای جمع نمی‌کند. همه چیز به‌صورت محلی در مرورگر پردازش می‌شود. متن‌باز (GPL-3.0).
