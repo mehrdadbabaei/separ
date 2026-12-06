@@ -35,6 +35,10 @@ LISTS = [
       "https://raw.githubusercontent.com/MasterKia/PersianBlocker/main/PersianBlocker.txt"]),
     ("easyprivacy", "EasyPrivacy", "Tracker und Analyse-Skripte",
      ["https://easylist.to/easylist/easyprivacy.txt"]),
+    ("trackers_extra", "Tracker & Telemetrie", "Weitere Werbe- und Tracking-Adressen, auch von Apps und Geräteherstellern",
+     # domain-only list: about 100,000 domains fit into about 100 merged rules
+     ["https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/light.txt",
+      "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/light.txt"]),
     ("cookies", "Cookie-Banner", "Cookie-Hinweise und Zustimmungs-Popups",
      ["https://secure.fanboy.co.nz/fanboy-cookiemonster.txt",
       "https://easylist-downloads.adblockplus.org/fanboy-cookiemonster.txt"]),
@@ -134,6 +138,7 @@ SCRIPTLETS = {
     "nano-setTimeout-booster", "nano-stb", "adjust-setInterval", "adjust-setTimeout",
     "prevent-eval-if", "set-session-storage-item", "set-attr", "prevent-element-src-loading",
     "xml-prune", "m3u-prune", "trusted-replace-node-text", "replace-node-text", "rpnt",
+    "json-prune-fetch-response", "json-prune-xhr-response",
 }
 
 
@@ -151,8 +156,9 @@ def parse_ag_scriptlet(body):
         i += 1
         cur = ""
         while i < len(body) and body[i] != q:
-            if body[i] == "\\" and i + 1 < len(body):
-                cur += body[i + 1]; i += 2; continue
+            # only an escaped quote loses its backslash; "\d", "\/" etc. stay (regular expressions)
+            if body[i] == "\\" and i + 1 < len(body) and body[i + 1] == q:
+                cur += q; i += 2; continue
             cur += body[i]; i += 1
         if i >= len(body):
             return None
@@ -235,27 +241,32 @@ def fetch(url, depth=0):
     return "\n".join(out)
 
 
-def split_domains(value, sep):
+def split_domains(value, sep, wild=False):
+    """wild=True also accepts "name.*" (any ending, e.g. amazon.de, amazon.co.uk).
+    Only element hiding can use that; Chrome's network rules cannot."""
     inc, exc = [], []
     for d in value.split(sep):
         d = d.strip().lower()
         neg = d.startswith("~")
         d = d.lstrip("~")
-        if not d or not DOMAIN_RE.match(d) or d.endswith(".*"):
+        is_wild = d.endswith(".*")
+        name = d[:-2] if is_wild else d
+        if not name or not DOMAIN_RE.match(name) or (is_wild and not wild):
             return None  # wildcard / unusual domain -> skip rule
         (exc if neg else inc).append(d)
     return inc, exc
 
 
 def split_domains_loose(value, sep):
-    """Like split_domains, but entries Chrome cannot use (e.g. "site.*") are only
-    left out instead of dropping the whole rule. None if no domain is left."""
+    """Like split_domains, but unusual entries are only left out instead of
+    dropping the whole rule. "site.*" (any ending) is kept as it is.
+    None if no domain is left."""
     inc, exc = [], []
     for d in value.split(sep):
         d = d.strip().lower()
         neg = d.startswith("~")
         d = d.lstrip("~")
-        if d and DOMAIN_RE.match(d):
+        if d and DOMAIN_RE.match(d[:-2] if d.endswith(".*") and len(d) > 2 else d):
             (exc if neg else inc).append(d)
     return (inc, exc) if inc else None
 
@@ -358,6 +369,10 @@ def convert_network(line):
         cond["resourceTypes"] = sorted(set(types))
     if ex_types and not types:
         cond["excludedResourceTypes"] = sorted(set(ex_types))
+    # "Block everything on site X" (no address pattern, e.g. on ad blocker test
+    # pages): wins over the empty decoy answers, which have priority 2
+    if action["type"] == "block" and "urlFilter" not in cond and priority == 1:
+        priority = 2
     return {"priority": priority, "action": action, "condition": cond}
 
 
@@ -442,7 +457,7 @@ def parse_list(text, seen, scriptlets=None, popups=None):
                 continue
             if "#@#" in line:
                 doms, sel = line.split("#@#", 1)
-                parts = split_domains(doms, ",") if doms else ([], [])
+                parts = split_domains(doms, ",", wild=True) if doms else ([], [])
                 if parts and valid_selector(sel):
                     for d in parts[0] or ["*"]:
                         exceptions.setdefault(d, []).append(sel)
@@ -454,7 +469,7 @@ def parse_list(text, seen, scriptlets=None, popups=None):
                 if not doms:
                     generic.append(sel)
                     continue
-                parts = split_domains(doms, ",")
+                parts = split_domains(doms, ",", wild=True)
                 if not parts:
                     continue
                 inc, exc = parts
@@ -602,8 +617,29 @@ def main():
     for old in (OUT_DIR / "data" / "scriptlet-data.js",):
         if old.exists():
             old.unlink()
+    # Rules that insert code which rewrites its own script tag ("document.currentScript")
+    # fail on pages with Trusted Types (e.g. YouTube) and then stop the page's script:
+    # AdGuard switched them off for its own extension, so do we.
+    dropped = 0
+    for domain in list(scriptlets):
+        keep = [r for r in scriptlets[domain]
+                if not (r[0] in ("trusted-replace-node-text", "replace-node-text", "rpnt")
+                        and any("currentScript" in a for a in r[1:]))]
+        dropped += len(scriptlets[domain]) - len(keep)
+        if keep:
+            scriptlets[domain] = keep
+        else:
+            del scriptlets[domain]
+    if dropped:
+        print(f"Skript-Regeln mit Selbst-Umschreibung entfernt: {dropped}")
+    # Rules for "site.*" (the site under any ending) get their own package
+    wild = {d: r for d, r in scriptlets.items() if d.endswith(".*")}
+    # (plain data; background.js hands it to the page when the site is opened)
+    (sl_dir / "wild.json").write_text(json.dumps(wild, separators=(",", ":"), ensure_ascii=True), encoding="utf-8")
     buckets = [{} for _ in range(SCRIPTLET_BUCKETS)]
     for domain, rules in scriptlets.items():
+        if domain in wild:
+            continue
         buckets[int(hashlib.md5(domain.encode()).hexdigest(), 16) % SCRIPTLET_BUCKETS][domain] = rules
     for i, bucket in enumerate(buckets):
         (sl_dir / f"b{i:02d}.js").write_text(
@@ -611,7 +647,8 @@ def main():
             encoding="utf-8")
     (OUT_DIR / "data" / "scriptlet-domains.js").write_text(
         "// Generated by tools/update_filters.py - sites with scriptlet rules, per package.\n"
-        "self.SCRIPTLET_BUCKETS = " + json.dumps([sorted(b) for b in buckets], separators=(",", ":")) + ";\n",
+        "self.SCRIPTLET_BUCKETS = " + json.dumps([sorted(b) for b in buckets], separators=(",", ":")) + ";\n"
+        "self.SCRIPTLET_WILD = " + json.dumps(sorted(d[:-2] for d in wild), separators=(",", ":")) + ";\n",
         encoding="utf-8")
     print(f"Scriptlets: {sum(len(v) for v in scriptlets.values())} Regeln für {len(scriptlets)} Seiten")
 

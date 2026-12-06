@@ -37,13 +37,17 @@
     ':remove(', ':style(', ':min-text-length(', ':watch-attr(', ':matches-path(', ':matches-attr(',
     ':others(', ':if(', ':if-not(', ':nth-ancestor(', ':matches-media(', ':remove-attr(', ':remove-class('];
 
-  function splitDomains(value, sep) {
+  // wild = true also accepts "name.*" (any ending, e.g. amazon.de, amazon.co.uk).
+  // Only element hiding can use that; Chrome's network rules cannot.
+  function splitDomains(value, sep, wild = false) {
     const inc = [], exc = [];
     for (let d of value.split(sep)) {
       d = d.trim().toLowerCase();
       const neg = d.startsWith('~');
       d = d.replace(/^~/, '');
-      if (!d || !DOMAIN_RE.test(d) || d.endsWith('.*')) return null;
+      const isWild = d.endsWith('.*');
+      const name = isWild ? d.slice(0, -2) : d;
+      if (!name || !DOMAIN_RE.test(name) || (isWild && !wild)) return null;
       (neg ? exc : inc).push(d);
     }
     return { inc, exc };
@@ -129,7 +133,9 @@
     }
     if (types.length) cond.resourceTypes = [...new Set(types)].sort();
     if (exTypes.length && !types.length) cond.excludedResourceTypes = [...new Set(exTypes)].sort();
-    const rule = { priority, action, condition: cond };
+    // "Block everything on site X" (no address pattern): wins over the empty decoy answers (priority 2)
+    const prio = action.type === 'block' && !cond.urlFilter && priority === 1 ? 2 : priority;
+    const rule = { priority: prio, action, condition: cond };
     return popupCond ? { popup: popupCond, rule } : rule;
   }
 
@@ -169,7 +175,7 @@
 
       if (line.includes('#@#')) {
         const [doms, sel] = [line.slice(0, line.indexOf('#@#')), line.slice(line.indexOf('#@#') + 3)];
-        const parts = doms ? splitDomains(doms, ',') : { inc: [], exc: [] };
+        const parts = doms ? splitDomains(doms, ',', true) : { inc: [], exc: [] };
         if (!parts || !validSelector(sel)) { skipped++; continue; }
         (parts.inc.length ? parts.inc : ['*']).forEach(d => add(exceptions, d, sel));
         used++;
@@ -179,7 +185,7 @@
         const [doms, sel] = [line.slice(0, line.indexOf('##')), line.slice(line.indexOf('##') + 2)];
         if (!validSelector(sel) || sel.startsWith('+js') || sel.startsWith('^')) { skipped++; continue; }
         if (!doms) { generic.add(sel); used++; continue; }
-        const parts = splitDomains(doms, ',');
+        const parts = splitDomains(doms, ',', true);
         if (!parts) { skipped++; continue; }
         parts.inc.forEach(d => add(specific, d, sel));
         parts.exc.forEach(d => add(exceptions, d, sel));
@@ -226,7 +232,8 @@
     'nowebrtc', 'noeval-if', 'noeval', 'silent-noeval', 'nano-setInterval-booster', 'nano-sib',
     'nano-setTimeout-booster', 'nano-stb', 'adjust-setInterval', 'adjust-setTimeout',
     'prevent-eval-if', 'set-session-storage-item', 'set-attr', 'prevent-element-src-loading',
-    'xml-prune', 'm3u-prune', 'trusted-replace-node-text', 'replace-node-text', 'rpnt'
+    'xml-prune', 'm3u-prune', 'trusted-replace-node-text', 'replace-node-text', 'rpnt',
+    'json-prune-fetch-response', 'json-prune-xhr-response'
   ]);
 
   // Domain list of a rule; entries Chrome cannot use ("site.*") are left out
@@ -269,7 +276,8 @@
       i++;
       let cur = '';
       while (i < body.length && body[i] !== q) {
-        if (body[i] === '\\' && i + 1 < body.length) { cur += body[i + 1]; i += 2; continue; }
+        // Only an escaped quote loses its backslash; "\d", "\/" etc. stay (regular expressions)
+        if (body[i] === '\\' && body[i + 1] === q) { cur += q; i += 2; continue; }
         cur += body[i++];
       }
       if (i >= body.length) return null;

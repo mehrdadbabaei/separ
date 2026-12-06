@@ -21,6 +21,17 @@ function separScriptletEngine(DATA) {
     const list = DATA[parts.slice(i).join('.')];
     if (list) todo.push(...list);
   }
+  // Rules written as "name.*": the site under any ending (name.com, name.co.uk ...)
+  const cuts = [1];
+  if (parts.length > 2 && parts[parts.length - 1].length === 2 &&
+      ['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'or', 'ne'].includes(parts[parts.length - 2])) cuts.push(2);
+  for (const cut of cuts) {
+    const rest = parts.slice(0, parts.length - cut);
+    for (let i = 0; i < rest.length; i++) {
+      const list = DATA[rest.slice(i).join('.') + '.*'];
+      if (list) todo.push(...list);
+    }
+  }
   if (!todo.length) return;
 
   // ---------- helpers ----------
@@ -54,6 +65,23 @@ function separScriptletEngine(DATA) {
       if (i === keys.length - 1) { onDefine(owner, key); return; }
       let value = owner[key];
       if (value instanceof Object) { walk(value, i + 1); return; }
+      // Another rule (or youtube.js) already watches this property: keep its
+      // getter/setter and add ours behind it, so all rules work together
+      const old = Object.getOwnPropertyDescriptor(owner, key);
+      if (old && old.get && old.set && old.configurable) {
+        try {
+          Object.defineProperty(owner, key, {
+            configurable: true,
+            get: old.get,
+            set(v) {
+              old.set.call(this, v);
+              const cur = old.get.call(this);
+              if (cur instanceof Object) walk(cur, i + 1);
+            }
+          });
+        } catch { /* not configurable */ }
+        return;
+      }
       try {
         Object.defineProperty(owner, key, {
           configurable: true,
@@ -152,27 +180,29 @@ function separScriptletEngine(DATA) {
     },
     // json-prune(paths): remove properties from parsed JSON (e.g. ad data)
     'json-prune'(paths = '', needed = '') {
-      const del = paths.split(/\s+/).filter(Boolean), need = needed.split(/\s+/).filter(Boolean);
-      const has = (o, p) => p.split('.').reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), o) !== undefined;
-      const prune = o => {
-        if (!o || typeof o !== 'object') return o;
-        if (need.length && !need.every(p => has(o, p))) return o;
-        for (const p of del) {
-          const keys = p.split('.'), last = keys.pop();
-          const parent = keys.reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), o);
-          if (parent && typeof parent === 'object') delete parent[last];
-        }
-        return o;
-      };
+      const prune = makePruner(paths, needed);
       JSON.parse = new Proxy(JSON.parse, { apply: (t, th, a) => prune(Reflect.apply(t, th, a)) });
       Response.prototype.json = new Proxy(Response.prototype.json, { apply: (t, th, a) => Reflect.apply(t, th, a).then(prune) });
+    },
+    // json-prune-fetch-response / json-prune-xhr-response(paths, needed, urlPattern):
+    // remove keys from JSON answers of matching addresses before the page reads them
+    'json-prune-fetch-response'(paths = '', needed = '', urlPattern = '') {
+      if (!paths) return;
+      const prune = makePruner(paths, needed);
+      responseFilter(urlPattern, text => {
+        let data;
+        try { data = JSON.parse(text); } catch { return text; }
+        const before = JSON.stringify(data);
+        const after = JSON.stringify(prune(data));
+        return after === before ? text : after;
+      });
     },
     // remove-node-text(nodeName, search): remove matching text nodes (inline ad scripts)
     'remove-node-text'(nodeName = '', search = '') {
       const reNode = toRegex(nodeName), reText = toRegex(search);
       const clean = node => {
-        if (node.nodeType === 3 && node.parentNode && reNode.test(node.parentNode.nodeName.toLowerCase()) && reText.test(node.textContent)) node.textContent = '';
-        else if (node.nodeType === 1 && reNode.test(node.nodeName.toLowerCase()) && reText.test(node.textContent)) node.textContent = '';
+        if (node.nodeType === 3 && node.parentNode && reNode.test(node.parentNode.nodeName.toLowerCase()) && reText.test(node.textContent)) setScriptText(node.parentNode, '');
+        else if (node.nodeType === 1 && reNode.test(node.nodeName.toLowerCase()) && reText.test(node.textContent)) setScriptText(node, '');
       };
       new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(clean)))
         .observe(document, { childList: true, subtree: true });
@@ -195,7 +225,7 @@ function separScriptletEngine(DATA) {
         if (!text || !reText.test(text)) return;
         done.add(el);
         const changed = text.replace(rePattern, replacement);
-        if (changed !== text) el.textContent = changed;
+        if (changed !== text) setScriptText(el, changed);
       };
       document.querySelectorAll(nodeName && /^[a-z]+$/i.test(nodeName) ? nodeName : '*').forEach(fix);
       new MutationObserver(ms => ms.forEach(mu => mu.addedNodes.forEach(fix)))
@@ -315,6 +345,37 @@ function separScriptletEngine(DATA) {
     }
   };
 
+  // Sets the text of an element. Pages with "Trusted Types" (e.g. YouTube) only
+  // accept script text that went through a policy, so we use our own one.
+  let ttPolicy;
+  function setScriptText(el, text) {
+    if (el.nodeName === 'SCRIPT' && window.trustedTypes && window.trustedTypes.createPolicy) {
+      try {
+        if (ttPolicy === undefined) ttPolicy = window.trustedTypes.createPolicy('separ-scriptlets', { createScript: s => s });
+        el.textContent = ttPolicy.createScript(text);
+        return;
+      } catch { ttPolicy = ttPolicy || null; }
+    }
+    try { el.textContent = text; } catch { /* page does not allow it */ }
+  }
+
+  // Returns a function that deletes the given dotted key paths from an object
+  // (only if all "needed" paths exist)
+  function makePruner(paths, needed) {
+    const del = String(paths).split(/\s+/).filter(Boolean), need = String(needed || '').split(/\s+/).filter(Boolean);
+    const get = (o, p) => p.split('.').reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), o);
+    return o => {
+      if (!o || typeof o !== 'object') return o;
+      if (need.length && !need.every(p => get(o, p) !== undefined)) return o;
+      for (const p of del) {
+        const keys = p.split('.'), last = keys.pop();
+        const parent = keys.length ? get(o, keys.join('.')) : o;
+        if (parent && typeof parent === 'object') delete parent[last];
+      }
+      return o;
+    };
+  }
+
   // Changes the text of fetch()/XMLHttpRequest answers whose address matches
   const textFilters = [];
   function responseFilter(urlPattern, fn) {
@@ -426,7 +487,8 @@ function separScriptletEngine(DATA) {
     'adjust-setInterval': 'nano-setInterval-booster', 'adjust-setTimeout': 'nano-setTimeout-booster',
     'set-local-storage-item': 'set-local-storage-item', 'noeval': 'noeval-if', 'silent-noeval': 'noeval-if',
     'prevent-eval-if': 'noeval-if',
-    'trusted-replace-node-text': 'replace-node-text', 'rpnt': 'replace-node-text'
+    'trusted-replace-node-text': 'replace-node-text', 'rpnt': 'replace-node-text',
+    'json-prune-xhr-response': 'json-prune-fetch-response'
   };
 
   for (const [name, ...args] of todo) {

@@ -57,14 +57,25 @@
   const wrap = (target, handler) => new Proxy(target, { apply: handler });
 
   // 1. Data embedded in the page: player data and page content (home page feed)
+  //    If a filter-list rule already watches the property, we keep its
+  //    getter/setter and clean the data before handing it on.
   for (const name of ['ytInitialPlayerResponse', 'ytInitialData']) {
     let value;
+    const old = Object.getOwnPropertyDescriptor(window, name);
     try {
-      Object.defineProperty(window, name, {
-        configurable: true,
-        get: () => value,
-        set: (v) => { value = stripAds(v); }
-      });
+      if (old && old.get && old.set && old.configurable) {
+        Object.defineProperty(window, name, {
+          configurable: true,
+          get: old.get,
+          set(v) { old.set.call(this, stripAds(v)); }
+        });
+      } else {
+        Object.defineProperty(window, name, {
+          configurable: true,
+          get: () => value,
+          set: (v) => { value = stripAds(v); }
+        });
+      }
     } catch (e) { /* property already defined */ }
   }
 
@@ -90,7 +101,45 @@
     if (video && video.paused && video.currentTime > 0) video.play().catch(() => {});
   }
 
-  // 5. Fallback: skip ads that still play
+  // 5. Server-stitched ads ("SSAP"): YouTube sews the ad into the video stream
+  //    itself, so there is no ad data to remove. The player announces each
+  //    piece of the stream (ad or video) as an object { namespace: 'ssap',
+  //    id, start, end } (milliseconds) that it adds to a list with push().
+  //    We note these pieces to know where the real video starts.
+  let ssapPieces = [];
+  let ssapUrl = location.href;
+  const origPush = Array.prototype.push;
+  Array.prototype.push = wrap(Array.prototype.push, (orig, thisArg, args) => {
+    const item = args[0];
+    if (item && typeof item === 'object' && item !== window && item.namespace === 'ssap' &&
+        typeof item.start === 'number' && item.end && item.id) {
+      if (ssapUrl !== location.href) { ssapPieces = []; ssapUrl = location.href; }
+      if (item.start === 0 && !ssapPieces.some(p => p.id === item.id)) ssapPieces = []; // new video
+      if (!ssapPieces.some(p => p.id === item.id)) Reflect.apply(origPush, ssapPieces, [item]);
+    }
+    return Reflect.apply(orig, thisArg, args);
+  });
+
+  // Jumps over a stitched ad. Returns true if it did.
+  function skipStitchedAd(video, adShowing) {
+    if (ssapUrl !== location.href) { ssapPieces = []; ssapUrl = location.href; }
+    if (!video || ssapPieces.length < 2 || !isFinite(video.duration)) return false;
+    const now = video.currentTime * 1000;
+    const last = ssapPieces[ssapPieces.length - 1];
+    // Ads before the video: the last piece is the video and ends with the stream
+    if (Math.round(video.duration) === Math.round(last.end / 1000) && now < last.start - 500) {
+      video.currentTime = last.start / 1000;
+      return true;
+    }
+    // Ad in the middle: jump to the end of the short piece that is playing
+    if (adShowing) {
+      const piece = ssapPieces.find(p => p.start <= now && now < p.end - 300 && p.end - p.start < 180000);
+      if (piece) { video.currentTime = piece.end / 1000 + 0.05; return true; }
+    }
+    return false;
+  }
+
+  // 6. Fallback: skip ads that still play
   let mutedByUs = false;
 
   function skipAd() {
@@ -98,8 +147,11 @@
     const player = document.querySelector('#movie_player');
     if (!player) return;
     const video = player.querySelector('video');
+    const adShowing = player.classList.contains('ad-showing');
 
-    if (!player.classList.contains('ad-showing')) {
+    if (skipStitchedAd(video, adShowing)) return;
+
+    if (!adShowing) {
       // Ad is over: give the sound back
       if (mutedByUs && video) video.muted = false;
       mutedByUs = false;
@@ -108,7 +160,9 @@
 
     if (video) {
       if (!video.muted) { video.muted = true; mutedByUs = true; }
-      if (isFinite(video.duration)) video.currentTime = video.duration;
+      // A separate ad video is short. A long one is the real video with the
+      // ad sewn in: jumping to its end would skip the whole video.
+      if (isFinite(video.duration) && video.duration < 300 && !ssapPieces.length) video.currentTime = video.duration;
     }
     const skip = player.querySelector('.ytp-skip-ad-button, .ytp-ad-skip-button, .ytp-ad-skip-button-modern');
     if (skip) skip.click();

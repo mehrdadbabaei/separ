@@ -86,6 +86,9 @@
   "listDesc_easyprivacy": {
     "message": "Tracker und Analyse-Skripte"
   },
+  "listDesc_trackers_extra": {
+    "message": "Weitere Werbe- und Tracking-Adressen, auch von Apps und Geräteherstellern"
+  },
   "listDesc_cookies": {
     "message": "Cookie-Hinweise und Zustimmungs-Popups"
   },

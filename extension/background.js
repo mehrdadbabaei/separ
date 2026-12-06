@@ -16,6 +16,7 @@ importScripts('data/cosmetic-data.js', 'lib/filter-parser.js', 'lib/i18n.js'); /
 try { importScripts('data/private-list.js'); } catch { self.PRIVATE_LIST = { salt: '', hashes: [] }; }
 // Sites that have scriptlet rules (counter-scripts against ad blocker detection)
 try { importScripts('data/scriptlet-domains.js'); } catch { self.SCRIPTLET_BUCKETS = []; }
+if (!self.SCRIPTLET_WILD) self.SCRIPTLET_WILD = [];
 // The scriptlet engine, for newer rules from the list update (injectScriptletUpdates)
 importScripts('content/scriptlets.js'); // self.separScriptletEngine
 // Pop-up rules ($popup) of the lists: only for NEW tabs, see checkPopup()
@@ -83,6 +84,18 @@ const OWN_SELECTORS = [
   '.OUTBRAIN',
   '.ad-container',
   '.advertisement',
+  // Tiles that advertise live cams between the normal video tiles
+  '[id*="LiveAd"]',
+  '.webcam_item_wrapper',
+  '[class*="webcam_stripchat"]',
+  // Amazon product page: the banner strip under the category bar
+  // (Prime Video promotion or a sponsored brand, in several variants)
+  '[id^="desktop-dp-ilm_feature_div"]',
+  '[id^="mobile-dp-ilm_feature_div"]',
+  '[data-feature-name$="dp-ilm"]',
+  '[class*="universal-detail-ilm-card"]',
+  '[data-card-metrics-id*="detail-ilm"]',
+  '[id^="ape_Detail_"][id*="detail-ilm"]',
   // YouTube: whole grid tile, so no empty space is left behind
   'ytd-rich-item-renderer:has(ytd-ad-slot-renderer)',
   'ytd-rich-item-renderer:has(ytd-in-feed-ad-layout-renderer)',
@@ -246,6 +259,21 @@ function parsedCustom() {
 function hostSuffixes(host) {
   const parts = host.split('.');
   return parts.map((_, i) => parts.slice(i).join('.'));
+}
+
+// Keys for filter rules written as "name.*" (the site under any ending).
+// www.amazon.co.uk -> www.amazon.*, amazon.*  (the ending is "uk" or "co.uk")
+const SECOND_LEVEL = new Set(['co', 'com', 'org', 'net', 'gov', 'edu', 'ac', 'or', 'ne']);
+function wildcardKeys(host) {
+  const parts = host.split('.');
+  const keys = new Set();
+  const cuts = [1];
+  if (parts.length > 2 && parts[parts.length - 1].length === 2 && SECOND_LEVEL.has(parts[parts.length - 2])) cuts.push(2);
+  for (const cut of cuts) {
+    const rest = parts.slice(0, parts.length - cut);
+    rest.forEach((_, i) => keys.add(rest.slice(i).join('.') + '.*'));
+  }
+  return [...keys];
 }
 
 function normalizeHost(host) {
@@ -413,7 +441,7 @@ async function cssForHost(host) {
   const specific = [];
   let noGeneric = false;
 
-  for (const s of hostSuffixes(host)) {
+  for (const s of [...hostSuffixes(host), ...wildcardKeys(host)]) {
     (idx.exceptions.get(s) || []).forEach(sel => excluded.add(sel));
     (idx.specific.get(s) || []).forEach(sel => specific.push(sel));
     if (idx.generichide.has(s)) noGeneric = true;
@@ -1646,6 +1674,7 @@ const AG_SCRIPTLET_SOURCES = [ // AdGuard's own syntax ("#%#//scriptlet(...)"), 
   { own: true, urls: ['https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/platforms/extension/chromium-mv3/filters/24.txt'] }
 ];
 const MAX_SCRIPTLET_UPDATES = 5000; // sites
+const REWRITE_SCRIPTLETS = new Set(['trusted-replace-node-text', 'replace-node-text', 'rpnt']);
 
 const sameRule = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function addScriptletRules(target, domain, rules) {
@@ -1685,7 +1714,9 @@ async function buildScriptletUpdates(byList) {
   const changed = {};
   for (const [d, rules] of Object.entries(fresh)) {
     const old = builtin[d] || [];
-    const added = rules.filter(r => !old.some(o => sameRule(o, r)));
+    // Rules that rewrite page scripts are never taken from a download: their
+    // argument can be code, and downloaded text must never run as code.
+    const added = rules.filter(r => !REWRITE_SCRIPTLETS.has(r[0]) && !old.some(o => sameRule(o, r)));
     if (added.length) changed[d] = old.concat(added);
   }
   // A changed site is taken out of the built-in scripts completely (with its
@@ -1701,8 +1732,32 @@ async function buildScriptletUpdates(byList) {
 // Runs the changed rules on a page: Separ's own scriptlet engine, with the new data.
 // (The built-in scripts are switched off for these sites, see registerSiteScripts.)
 chrome.webNavigation.onCommitted.addListener(({ tabId, frameId, url }) => {
-  if (url.startsWith('http') && Object.keys(scriptletUpdates.rules).length) injectScriptletUpdates(tabId, frameId, url);
+  if (!url.startsWith('http')) return;
+  if (Object.keys(scriptletUpdates.rules).length) injectScriptletUpdates(tabId, frameId, url);
+  if (WILD_NAMES.size) injectWildScriptlets(tabId, frameId, url);
 });
+
+// Scriptlet rules written for "name.*" (the site under any ending, e.g.
+// name.com, name.to). Chrome cannot register a script for "any ending",
+// so these rules are handed to the page here when such a site is opened.
+const WILD_NAMES = new Set(self.SCRIPTLET_WILD);
+const wildRules = WILD_NAMES.size
+  ? fetch(chrome.runtime.getURL('data/scriptlets/wild.json')).then(r => r.json()).catch(() => ({}))
+  : Promise.resolve({});
+
+async function injectWildScriptlets(tabId, frameId, url) {
+  let host;
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return; }
+  const keys = wildcardKeys(host).filter(k => WILD_NAMES.has(k.slice(0, -2)));
+  if (!keys.length) return;
+  await stateReady;
+  if (!isActive() || hostIn(host, scriptOffSites())) return;
+  const rules = await wildRules;
+  try {
+    await chrome.scripting.executeScript({ target: { tabId, frameIds: [frameId] }, world: 'MAIN', injectImmediately: true,
+      func: self.separScriptletEngine, args: [Object.fromEntries(keys.map(k => [k, rules[k] || []]))] });
+  } catch { /* tab closed or page not scriptable */ }
+}
 
 async function injectScriptletUpdates(tabId, frameId, url) {
   let host;

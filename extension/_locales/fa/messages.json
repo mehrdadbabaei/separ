@@ -86,6 +86,9 @@
   "listDesc_easyprivacy": {
     "message": "ردیاب‌ها و اسکریپت‌های آماری"
   },
+  "listDesc_trackers_extra": {
+    "message": "نشانی‌های تبلیغاتی و ردیابی بیشتر، از جمله برنامه‌ها و سازندگان دستگاه"
+  },
   "listDesc_cookies": {
     "message": "پیام‌های کوکی و پنجره‌های درخواست رضایت"
   },
