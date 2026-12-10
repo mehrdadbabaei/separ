@@ -438,7 +438,7 @@
     "message": "Die Seite braucht diese Adresse(n) und verträgt kein Ausblenden. Wenn du speicherst, werden sie erlaubt und das Ausblenden auf dieser Seite ausgeschaltet. Der Seitenname wird dabei nicht gespeichert:"
   },
   "fixResultAll": {
-    "message": "Es ließ sich nicht auf einzelne Regeln eingrenzen. Wenn du speicherst, wird der Werbeblocker auf dieser Seite ganz ausgeschaltet. Diese Seite erscheint dann in der Liste „Ausnahmen“ (dafür braucht Chrome den Namen)."
+    "message": "Es ließ sich nicht auf einzelne Regeln eingrenzen. Wenn du speicherst, wird der Werbeblocker auf dieser Seite ganz ausgeschaltet. Diese Seite erscheint dann in der Liste „Ausnahmen“ (dafür braucht der Browser den Namen)."
   },
   "fixSave": {
     "message": "Ausnahme speichern"
@@ -582,16 +582,16 @@
     "message": "Löscht utm_…, fbclid, gclid und ähnliche Anhänge aus Adressen, damit Seiten nicht sehen, woher du kommst."
   },
   "optSync": {
-    "message": "☁️ Mit Chrome-Konto synchronisieren"
+    "message": "☁️ Mit Browser-Konto synchronisieren"
   },
   "optSyncDesc": {
-    "message": "Ausnahmen, eigene Filter und Einstellungen werden über dein Chrome-Konto auf deine anderen Geräte übertragen."
+    "message": "Ausnahmen, eigene Filter und Einstellungen werden über dein Browser-Konto auf deine anderen Geräte übertragen."
   },
   "shortcutsHeading": {
     "message": "Tastenkürzel"
   },
   "shortcutsHelp": {
-    "message": "Die Tastenkürzel kannst du in Chrome ändern."
+    "message": "Die Tastenkürzel kannst du im Browser ändern."
   },
   "shortcutsChange": {
     "message": "Tastenkürzel ändern"

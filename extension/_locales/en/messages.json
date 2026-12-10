@@ -438,7 +438,7 @@
     "message": "The site needs these address(es) and does not tolerate element hiding. If you save, they are allowed and element hiding is turned off on this site. The site name is not stored:"
   },
   "fixResultAll": {
-    "message": "It could not be narrowed down to single rules. If you save, the ad blocker is turned off completely on this site. The site then appears in the “Exceptions” list (Chrome needs the name for that)."
+    "message": "It could not be narrowed down to single rules. If you save, the ad blocker is turned off completely on this site. The site then appears in the “Exceptions” list (the browser needs the name for that)."
   },
   "fixSave": {
     "message": "Save exception"
@@ -582,16 +582,16 @@
     "message": "Deletes utm_…, fbclid, gclid and similar parameters from addresses, so sites cannot see where you came from."
   },
   "optSync": {
-    "message": "☁️ Sync with Chrome account"
+    "message": "☁️ Sync with browser account"
   },
   "optSyncDesc": {
-    "message": "Exceptions, your own filters and settings are copied to your other devices via your Chrome account."
+    "message": "Exceptions, your own filters and settings are copied to your other devices via your browser account."
   },
   "shortcutsHeading": {
     "message": "Keyboard shortcuts"
   },
   "shortcutsHelp": {
-    "message": "You can change the shortcuts in Chrome."
+    "message": "You can change the shortcuts in the browser."
   },
   "shortcutsChange": {
     "message": "Change shortcuts"
