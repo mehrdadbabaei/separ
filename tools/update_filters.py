@@ -329,7 +329,12 @@ def convert_network(line):
             if neg:
                 return None
             generichide = True
-        elif base in ("redirect", "redirect-rule"):
+        elif base == "redirect-rule":
+            # "Only if another rule blocks it anyway, answer with a stand-in." Chrome's
+            # rules cannot say that; as a plain redirect it would replace every
+            # matching request (all images of a site turned into 1x1 dots).
+            return None
+        elif base == "redirect":
             # Answer with a harmless stand-in instead of blocking (anti ad blocker detection)
             res = value.split(":", 1)[0].strip()
             if allow or res not in REDIRECTS:

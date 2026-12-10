@@ -101,7 +101,10 @@
       }
       else if ((base === 'document' || base === 'doc') && !neg) documentOpt = true;
       else if ((base === 'generichide' || base === 'ghide') && !neg) generichide = true;
-      else if (base === 'redirect' || base === 'redirect-rule') {
+      // "redirect-rule" only means: if another rule blocks it anyway, answer with a
+      // stand-in. As a plain redirect it would replace every matching request.
+      else if (base === 'redirect-rule') return null;
+      else if (base === 'redirect') {
         // answer with a harmless stand-in instead of blocking (anti ad blocker detection)
         const res = value.split(':')[0].trim();
         if (allow || !REDIRECTS[res]) return null;
