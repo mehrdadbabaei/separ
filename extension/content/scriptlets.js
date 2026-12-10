@@ -148,12 +148,23 @@ function separScriptletEngine(DATA) {
     // no-setTimeout-if(search, delay) / no-setInterval-if
     'no-setTimeout-if'(search = '', delay = '') { timerDefuser('setTimeout', search, delay); },
     'no-setInterval-if'(search = '', delay = '') { timerDefuser('setInterval', search, delay); },
-    // addEventListener-defuser(type, search): ignore matching event listeners
-    'addEventListener-defuser'(type = '', search = '') {
+    // addEventListener-defuser(type, search, ['elements', where]): ignore matching event listeners.
+    // "elements" limits the rule to listeners set on the window, the document or on
+    // elements matching a selector. Without that limit a rule like (click, [native code])
+    // would switch off every bound click handler of the page, e.g. a video player's menus.
+    'addEventListener-defuser'(type = '', search = '', ...extra) {
       const reType = toRegex(type), reFn = toRegex(search);
+      let where = '';
+      for (let i = 0; i + 1 < extra.length; i += 2) if (extra[i] === 'elements') where = String(extra[i + 1] || '');
+      const onTarget = el => {
+        if (!where) return true;
+        if (where === 'window') return el === window;
+        if (where === 'document') return el === document;
+        try { return el instanceof Element && el.matches(where); } catch { return false; }
+      };
       EventTarget.prototype.addEventListener = new Proxy(EventTarget.prototype.addEventListener, {
         apply(target, thisArg, args) {
-          if (reType.test(String(args[0])) && reFn.test(String(args[1]))) return undefined;
+          if (reType.test(String(args[0])) && reFn.test(String(args[1])) && onTarget(thisArg)) return undefined;
           return Reflect.apply(target, thisArg, args);
         }
       });
@@ -361,17 +372,175 @@ function separScriptletEngine(DATA) {
 
   // Returns a function that deletes the given dotted key paths from an object
   // (only if all "needed" paths exist)
+  // Removes parts of JSON data. Path syntax of the filter lists:
+  //   a.b.c    plain path
+  //   *        any key,  []  any list entry,  {}  any key of an object
+  //   [-]      remove the LIST ENTRY that contains the rest of the path
+  //   {-}      remove the KEY whose value contains the rest of the path
+  //   $...     JSONPath (see jsonPathRefs)
+  // "needed": the data is only touched when all of these paths exist.
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  function walkPath(owner, chain, remove) {
+    for (;;) {
+      if (typeof owner !== 'object' || owner === null) return false;
+      const pos = chain.indexOf('.');
+      if (pos === -1) {
+        if (!remove) return chain === '*' ? Object.keys(owner).length > 0 : own(owner, chain);
+        let changed = false;
+        if (chain === '*') { for (const key of Object.keys(owner)) { delete owner[key]; changed = true; } }
+        else if (own(owner, chain)) { delete owner[chain]; changed = true; }
+        return changed;
+      }
+      const prop = chain.slice(0, pos), next = chain.slice(pos + 1);
+      let found = false;
+      if (prop === '[-]' && Array.isArray(owner)) {
+        for (let i = owner.length - 1; i >= 0; i--) {
+          if (!walkPath(owner[i], next, false)) continue;
+          if (remove) owner.splice(i, 1);
+          found = true;
+        }
+        return found;
+      }
+      if (prop === '{-}') {
+        for (const key of Object.keys(owner)) {
+          if (!walkPath(owner[key], next, false)) continue;
+          if (remove) delete owner[key];
+          found = true;
+        }
+        return found;
+      }
+      if ((prop === '[]' && Array.isArray(owner)) || prop === '{}' || prop === '*') {
+        for (const key of Object.keys(owner)) {
+          if (walkPath(owner[key], next, remove)) found = true;
+        }
+        return found;
+      }
+      if (!own(owner, prop)) return false;
+      owner = owner[prop]; chain = next;
+    }
+  }
+
+  // JSONPath, the part the lists use: $  .name  .*  [*]  ["a","b"]  [0]  ..name
+  // and filters [?(@.path)], [?(@.path==value)], joined with && or ||, negated with !.
+  // Returns the matched places as [parent, key, value].
+  function jsonPathRefs(root, path) {
+    const steps = [];
+    let i = 1;
+    const closing = from => { // index of the "]" that closes the "[" at "from"
+      let depth = 0, quote = '';
+      for (let j = from; j < path.length; j++) {
+        const c = path[j];
+        if (quote) { if (c === quote) quote = ''; continue; }
+        if (c === '"' || c === "'") quote = c;
+        else if (c === '[') depth++;
+        else if (c === ']' && --depth === 0) return j;
+      }
+      return -1;
+    };
+    while (i < path.length) {
+      let deep = false;
+      if (path.startsWith('..', i)) { deep = true; i += 2; }
+      else if (path[i] === '.') i++;
+      if (path[i] === '[') {
+        const j = closing(i);
+        if (j === -1) return null;
+        const inner = path.slice(i + 1, j).trim();
+        i = j + 1;
+        if (inner[0] === '?') steps.push({ deep, filter: inner.slice(1).trim().replace(/^\((.*)\)$/, '$1') });
+        else if (inner === '*') steps.push({ deep, any: true });
+        else {
+          const names = [];
+          inner.replace(/"([^"]*)"|'([^']*)'|(-?\d+)/g, (m, a, b, c) => { names.push(a !== undefined ? a : b !== undefined ? b : c); return m; });
+          if (!names.length) return null;
+          steps.push({ deep, names });
+        }
+      } else {
+        const m = /^[^.[]+/.exec(path.slice(i));
+        if (!m) return null;
+        i += m[0].length;
+        steps.push(m[0] === '*' ? { deep, any: true } : { deep, names: [m[0]] });
+      }
+    }
+    const literal = text => {
+      text = text.trim();
+      if (/^(["']).*\1$/.test(text)) return text.slice(1, -1);
+      if (text === 'true') return true;
+      if (text === 'false') return false;
+      if (text === 'null') return null;
+      return isNaN(Number(text)) ? text : Number(text);
+    };
+    const reach = (value, sub) => { // every value a small "@.a.*.b" path reaches
+      let list = [value];
+      for (const part of sub.match(/\.\*|\[\*\]|\.[^.[\]]+|\[\d+\]|\[(?:"[^"]*"|'[^']*')\]/g) || []) {
+        const next = [];
+        const key = part === '.*' || part === '[*]' ? null : part[0] === '.' ? part.slice(1) : part.slice(1, -1).replace(/^["']|["']$/g, '');
+        for (const v of list) {
+          if (!v || typeof v !== 'object') continue;
+          if (key === null) next.push(...Object.values(v));
+          else if (own(v, key)) next.push(v[key]);
+        }
+        list = next;
+      }
+      return list;
+    };
+    const term = (value, text) => {
+      const m = /^\s*(!?)\s*@?((?:\.\*|\[\*\]|\.[^.[\]=!*^$~\s]+|\[\d+\]|\[(?:"[^"]*"|'[^']*')\])*)\s*(?:(==|!=|\*=|\^=|\$=)\s*(.+))?$/.exec(text);
+      if (!m) return false;
+      const values = reach(value, m[2]);
+      let ok;
+      if (!m[3]) ok = values.some(v => v !== undefined);
+      else {
+        const want = literal(m[4]);
+        ok = values.some(v => m[3] === '==' ? v === want : m[3] === '!=' ? v !== want
+          : typeof v === 'string' && (m[3] === '*=' ? v.includes(want) : m[3] === '^=' ? v.startsWith(want) : v.endsWith(want)));
+      }
+      return m[1] ? !ok : ok;
+    };
+    const passes = (value, filter) => filter.split('||').some(part => part.split('&&').every(t => term(value, t)));
+    const below = (value, out, depth = 0) => { // the value and everything inside it
+      if (!value || typeof value !== 'object' || depth > 80) return;
+      out.push(value);
+      for (const v of Object.values(value)) below(v, out, depth + 1);
+    };
+    let refs = [[null, null, root]];
+    for (const step of steps) {
+      const next = [];
+      for (const ref of refs) {
+        const bases = [];
+        if (step.deep) below(ref[2], bases); else bases.push(ref[2]);
+        for (const base of bases) {
+          if (!base || typeof base !== 'object') continue;
+          if (step.names) { for (const n of step.names) if (own(base, n)) next.push([base, n, base[n]]); }
+          else for (const key of Object.keys(base)) {
+            if (step.any || passes(base[key], step.filter)) next.push([base, key, base[key]]);
+          }
+        }
+      }
+      refs = next;
+      if (!refs.length) break;
+    }
+    return refs.filter(r => r[0]);
+  }
+
   function makePruner(paths, needed) {
-    const del = String(paths).split(/\s+/).filter(Boolean), need = String(needed || '').split(/\s+/).filter(Boolean);
-    const get = (o, p) => p.split('.').reduce((v, k) => (v && typeof v === 'object' ? v[k] : undefined), o);
+    paths = String(paths).trim();
+    const jsonPath = paths[0] === '$';
+    const del = jsonPath ? [paths] : paths.split(/\s+/).filter(Boolean);
+    const need = String(needed || '').split(/\s+/).filter(Boolean);
     return o => {
       if (!o || typeof o !== 'object') return o;
-      if (need.length && !need.every(p => get(o, p) !== undefined)) return o;
-      for (const p of del) {
-        const keys = p.split('.'), last = keys.pop();
-        const parent = keys.length ? get(o, keys.join('.')) : o;
-        if (parent && typeof parent === 'object') delete parent[last];
-      }
+      try {
+        if (need.length && !need.every(p => walkPath(o, p, false))) return o;
+        if (jsonPath) {
+          const refs = jsonPathRefs(o, paths) || [];
+          // list entries from the back, so the positions of the others stay right
+          const inLists = refs.filter(r => Array.isArray(r[0])).sort((a, b) => Number(b[1]) - Number(a[1]));
+          for (const [parent, key] of inLists) parent.splice(Number(key), 1);
+          for (const [parent, key] of refs) if (!Array.isArray(parent)) delete parent[key];
+        } else {
+          for (const p of del) walkPath(o, p, true);
+        }
+      } catch { /* never break the page */ }
       return o;
     };
   }

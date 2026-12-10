@@ -760,5 +760,11 @@
   },
   "scriptletUpdateNone": {
     "message": "Skript-Regeln (gegen Adblock-Erkennung, Popups, Video-Werbung): eingebauter Stand, werden mit den Listen wöchentlich aktualisiert"
+  },
+  "popupCosmeticOff": {
+    "message": "Auf dieser Seite wird nichts ausgeblendet (vom „Seite reparieren“-Assistenten so gespeichert). Deshalb können Werbezeilen und leere Kästen stehen bleiben."
+  },
+  "popupCosmeticOn": {
+    "message": "Ausblenden wieder einschalten"
   }
 }

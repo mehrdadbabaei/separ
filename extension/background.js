@@ -67,7 +67,8 @@ const TRACKING_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
 
 const SITE_SCRIPTS = [
   { id: 'youtube-ad-filter', domains: ['youtube.com'], js: ['content/youtube.js'], world: 'MAIN' },
-  { id: 'x-ad-filter', domains: ['x.com', 'twitter.com'], js: ['content/x.js'], world: 'ISOLATED' }
+  { id: 'x-ad-filter', domains: ['x.com', 'twitter.com'], js: ['content/x.js'], world: 'ISOLATED' },
+  { id: 'x-data-filter', domains: ['x.com', 'twitter.com'], js: ['content/x-data.js'], world: 'MAIN' }
 ];
 
 // Own selectors (in addition to the lists)
@@ -88,6 +89,16 @@ const OWN_SELECTORS = [
   '[id*="LiveAd"]',
   '.webcam_item_wrapper',
   '[class*="webcam_stripchat"]',
+  // promo line pinned to the top of the page (class names carry changing random parts)
+  '[class*="promoMessagesWrapper"]', '[class*="promoMessagePinned"]',
+  // the same line in a variant without those names: found by its close button
+  'aside:has([data-role="promo-message-close"])', 'div:has(> [data-role="promo-message-close"])',
+  // ... and by its coloured promo button, for variants without a close button.
+  // Seen as: aside > a.root-xxxxx > div > (texts, promo button, close button)
+  'aside:has([style*="--promo-button"])', 'aside > a:has([style*="--promo-button"])',
+  '[data-role^="promo-message"]', 'aside:has([data-role^="promo-message"])',
+  // ad box next to the related videos, filled from an address with a made-up name
+  '.gfpl-wrapper', '.gfpl-content', '[class^="gfpl-"]',
   // Amazon product page: the banner strip under the category bar
   // (Prime Video promotion or a sponsored brand, in several variants)
   '[id^="desktop-dp-ilm_feature_div"]',
@@ -377,6 +388,16 @@ async function isCosmeticOff(host) {
   if (!state.cosmeticOffHashed.length) return false;
   const set = new Set(state.cosmeticOffHashed);
   return (await hostHashes(host)).some(h => set.has(h));
+}
+
+// Switches element hiding back on for a site (it was switched off by the
+// "repair this page" assistant).
+async function cosmeticOn(host) {
+  const hashes = new Set(await hostHashes(host));
+  const left = state.cosmeticOffHashed.filter(h => !hashes.has(h));
+  const plain = state.cosmeticOff.filter(d => !hostIn(host, [d]));
+  if (left.length === state.cosmeticOffHashed.length && plain.length === state.cosmeticOff.length) return;
+  await chrome.storage.local.set({ cosmeticOffHashed: left, cosmeticOff: plain });
 }
 
 // One CSS rule per selector. Chrome sorts such rules by their last part (class,
@@ -717,7 +738,7 @@ async function registerSiteScripts() {
     matches: ['http://*/*', 'https://*/*'],
     ...(excludeMatches.length ? { excludeMatches } : {}),
     js: ['content/player-fixes.js'],
-    world: 'MAIN', runAt: 'document_start', allFrames: true, persistAcrossSessions: false
+    world: 'MAIN', runAt: 'document_start', allFrames: true, matchOriginAsFallback: true, persistAcrossSessions: false
   }]).catch(e => console.warn('Player fixes could not be registered:', e.message));
 
   // Cookie banners, video ads, ad blocker walls: one script for all sites,
@@ -1199,7 +1220,7 @@ chrome.webNavigation.onCommitted.addListener(async ({ tabId, frameId, url, trans
   if (newUrl && siteOf(newUrl) === siteOf(prev)) restoreTab(tabId, prev);
 });
 
-chrome.webNavigation.onCreatedNavigationTarget.addListener(async ({ sourceTabId, tabId, url }) => {
+chrome.webNavigation.onCreatedNavigationTarget.addListener(async ({ sourceTabId, sourceFrameId, tabId, url }) => {
   // the source tab might be sent to an ad next (tab-under)
   recentOpeners.set(sourceTabId, { time: Date.now(), newTabId: tabId });
   // The old tab was already brought back (the page sent it away first)
@@ -1210,7 +1231,14 @@ chrome.webNavigation.onCreatedNavigationTarget.addListener(async ({ sourceTabId,
   let sourceHost = '';
   try { sourceHost = new URL(source?.url || '').hostname; } catch { /* unknown source */ }
   if (sourceHost && isAllowlisted(sourceHost)) return;
-  popupWatch.set(tabId, { sourceTabId, sourceHost, until: Date.now() + POPUP_WATCH_MS });
+  // Opened by an embedded frame of another site (e.g. a video player)?
+  let frameHost = '';
+  if (sourceFrameId) {
+    const frame = await chrome.webNavigation.getFrame({ tabId: sourceTabId, frameId: sourceFrameId }).catch(() => null);
+    try { frameHost = new URL(frame?.url || '').hostname; } catch { /* frame without an address */ }
+    if (!sourceHost || baseDomain(frameHost) === baseDomain(sourceHost) || isAllowlisted(frameHost)) frameHost = '';
+  }
+  popupWatch.set(tabId, { sourceTabId, sourceHost, frameHost, sites: new Set(), until: Date.now() + POPUP_WATCH_MS });
   checkPopup(tabId, url);
 });
 
@@ -1298,7 +1326,27 @@ function checkPopup(tabId, url) {
     if (match.allow) return;
     if (match.block) closePopup(tabId, url, false, true);
     else if (looksRandom(host)) closePopup(tabId, url, true);
+    else if (fromEmbeddedAd(watch, host)) closePopup(tabId, url, false);
   });
+}
+
+// Embedded players of other sites open ad pop-ups on a click. Their addresses
+// have normal-looking names that change all the time, so neither the lists nor
+// looksRandom() catch them. What gives them away: the pop-up was opened by a
+// frame of ANOTHER site than the page, goes to a third site, and either sits
+// under a throw-away ending or is passed on from site to site right away.
+// Frames of the big platforms (login, payment, shared posts) are left alone.
+const CHEAP_ENDING = /\.(cfd|qpon|cyou|sbs|icu|top|xyz|click|buzz|rest|lat|bond|monster|quest|lol|pics|mom)$/i;
+const TRUSTED_FRAMES = new Set(['google.com', 'youtube.com', 'youtube-nocookie.com', 'facebook.com', 'instagram.com',
+  'twitter.com', 'x.com', 'linkedin.com', 'reddit.com', 'tiktok.com', 'pinterest.com', 'vimeo.com', 'spotify.com',
+  'soundcloud.com', 'disqus.com', 'paypal.com', 'stripe.com', 'klarna.com', 'apple.com', 'microsoft.com', 'live.com',
+  'github.com', 'amazon.com', 'amazon.de', 'recaptcha.net', 'hcaptcha.com', 'cloudflare.com', 'telegram.org']);
+function fromEmbeddedAd(watch, host) {
+  if (!watch.frameHost || TRUSTED_FRAMES.has(baseDomain(watch.frameHost))) return false;
+  const site = baseDomain(host);
+  if (site === baseDomain(watch.frameHost)) return false;
+  watch.sites.add(site);
+  return CHEAP_ENDING.test(host) || watch.sites.size > 1;
 }
 
 async function closePopup(tabId, url, learn, hidden = false) {
@@ -1853,6 +1901,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         return {
           enabled: state.enabled,
           siteAllowed: msg.host ? isAllowlisted(msg.host) : false,
+          cosmeticOff: msg.host ? await isCosmeticOff(normalizeHost(msg.host)) : false,
           pausedUntil: pausedUntil === Infinity ? 'session' : (pausedUntil > Date.now() ? pausedUntil : 0),
           blockedToday: stats?.days?.[today()]?.blocked || 0
         };
@@ -1886,6 +1935,9 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         await chrome.storage.local.set({ allowlist });
         return { siteAllowed: !allowed };
       }
+      case 'cosmeticOn':
+        await cosmeticOn(normalizeHost(msg.host));
+        return { ok: true };
       case 'startPicker':
         await startPicker(msg.tabId);
         return { ok: true };
@@ -1895,6 +1947,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         const h = await siteHash(host);
         const hidden = { ...state.hiddenElements, [h]: [...new Set([...(state.hiddenElements[h] || []), msg.selector])] };
         await chrome.storage.local.set({ hiddenElements: hidden });
+        // Hiding something by hand means the user wants element hiding here again
+        await cosmeticOn(host);
         // Hide it on this page right away
         if (sender.tab) {
           await chrome.scripting.insertCSS({

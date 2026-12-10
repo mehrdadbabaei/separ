@@ -760,5 +760,11 @@
   },
   "scriptletUpdateNone": {
     "message": "Script rules (against ad blocker detection, pop-ups, video ads): built-in version, updated weekly together with the lists"
+  },
+  "popupCosmeticOff": {
+    "message": "Nothing is hidden on this site (saved by the “Repair this page” assistant). Ad lines and empty boxes can therefore remain."
+  },
+  "popupCosmeticOn": {
+    "message": "Turn hiding back on"
   }
 }

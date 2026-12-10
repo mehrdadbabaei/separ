@@ -63,6 +63,14 @@ async function init() {
   $('status').classList.toggle('on', active);
   $('countBox').classList.toggle('hidden', !active);
 
+  // Element hiding is off on this site (saved by the repair assistant)
+  $('cosmeticBox').classList.toggle('hidden', !(active && state.cosmeticOff));
+  $('cosmeticOn').addEventListener('click', async () => {
+    await chrome.runtime.sendMessage({ type: 'cosmeticOn', host });
+    await chrome.tabs.reload(tab.id);
+    window.close();
+  });
+
   $('siteToggle').addEventListener('change', async () => {
     await chrome.runtime.sendMessage({ type: 'toggleSite', host });
     reloadAndClose(tab);
